@@ -71,6 +71,18 @@ NodeLane 分发版本 `0.2.0` 使用 Keiyoushi Jinmantiantang **1.6.64** 原包�
 
 ## 接口参考
 
+### Funbe、Comicaso、Eris Scans、Diva Scans
+
+四个 MProvider JS 插件及宿主适配代码由 NodeLane Comics 项目及贡献者以 GPL-3.0-only 分发。Funbe 独立依据[源站](https://012.funbe.org/)的按星期更新栏、搜索表单、目录与阅读器图片标签实现；Keiyoushi 源码及原包目录未找到同站来源。韩文条漫与成人标记依据源站分类；免费阅读依据其[入口说明](https://www.xn--9w3b82ndvjljb.com/)与匿名章节实读。图标只引用站点 favicon。
+
+下列三站参考 [Keiyoushi 源码提交 `c5803ad5`](https://github.com/keiyoushi/extensions-source/tree/c5803ad5f87e7195a50f01a1afa79a57099f4089)。原版权归 2015 Javier Tomás 与 Keiyoushi/Tachiyomi 贡献者，原 [Apache-2.0 许可及署名](shared/gigaviewer-license.js)随各 JS 包分发。对照 APK 仅用于实测，不打包。三站上游均标记 `MIXED`。Comicaso 与 Eris 引用同一提交的站点图标，Diva 引用源站 favicon；不分发图片或网站脚本。
+
+| 来源与协议参考 | 对照原包（上游来源 ID） | 采用范围 |
+| --- | --- | --- |
+| [Comicaso](https://github.com/keiyoushi/extensions-source/tree/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/id/comicaso) | [1.6.7](https://github.com/keiyoushi/extensions/releases/download/7a82aaf/tachiyomi-id.comicaso-v1.6.7.apk) · `1390978553596884683` | 热榜、偏移列表、默认一般分类、目录与阅读图片；阅读身份依据网站的 `reader-history-data`。免费阅读依据[公开简介](https://www.facebook.com/p/comicaso-61573953485185/)「tempat baca komik manhwa terlengkap gratis」；章节滑块是访问验证。 |
+| [Eris Scans](https://github.com/keiyoushi/extensions-source/tree/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/en/erisscans) / [Keyoapp](https://github.com/keiyoushi/extensions-source/tree/c5803ad5f87e7195a50f01a1afa79a57099f4089/lib-multisrc/keyoapp) | [1.6.26](https://github.com/keiyoushi/extensions/releases/download/b4f9106-0/tachiyomi-en.erisscans-v1.6.26.apk) · `8358420357808595754` | 页面列表与别名搜索、Coin 标记、章节和图片 `uid`。地区与收费依据源站目录、免费正文及提前阅读提示。 |
+| [Diva Scans](https://github.com/keiyoushi/extensions-source/tree/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/en/divascans) / [VineTheme](https://github.com/keiyoushi/extensions-source/tree/c5803ad5f87e7195a50f01a1afa79a57099f4089/lib-multisrc/vinetheme) | [1.6.35](https://github.com/keiyoushi/extensions/releases/download/582615a/tachiyomi-en.divascans-v1.6.35.apk) · `3513996752712952755` | 漫画列表接口、公开页面的分页和阅读数据。保留锁定章节；只返回源站允许阅读的完整普通图片。卡片依据源站 Manhwa 分类和免费／付费章节。 |
+
 ### 嬉皮漫畫 JS 来源
 
 [`src/hipmh/`](src/hipmh/) 依据[源站](https://m.hipmh.com/)公开的漫画和搜索接口、作品目录与[网站阅读器](https://reader.hipmh.top/)的 DOM 实现。正文取阅读器完成选线、解码后的 `data-total-images`、`data-index` 和 `data-src`；网站脚本和图片不随插件分发。JS 代码归 NodeLane Comics 项目及贡献者，GPL-3.0-only。

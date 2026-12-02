@@ -1,0 +1,43 @@
+{
+  "id": 86001031,
+  "name": "Eris Scans",
+  "baseUrl": "https://erisscans.com",
+  "lang": "en",
+  "version": "0.1.1",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "isNsfw": true,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/en/erisscans/res/mipmap-xhdpi/ic_launcher.png",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "kr",
+      "cn"
+    ],
+    "formats": [
+      "vertical"
+    ],
+    "pricing": "partial"
+  },
+  "sourceCodeUrl": "packages/erisscans/0.1.1.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "erisscans",
+    "sha256": "4bd3467e35a69e16b4dfff5c389f430dac1eb30721703f443bff6160f208564a",
+    "size": 20088,
+    "requestHosts": [
+      "erisscans.com"
+    ],
+    "requires": [],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

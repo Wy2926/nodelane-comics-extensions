@@ -1320,5 +1320,132 @@
       ],
       "license": "GPL-3.0-only"
     }
+  },
+  {
+    "id": 86001032,
+    "name": "Diva Scans",
+    "baseUrl": "https://divascans.org",
+    "lang": "en",
+    "version": "0.1.2",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "iconUrl": "https://divascans.org/favicon.ico",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "kr"
+      ],
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/divascans/0.1.2.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "divascans",
+      "sha256": "dbc6e36c0dfa0d6a32c7b185360a34a3d88753138bc674d15a4d5bc5355339a6",
+      "size": 21070,
+      "requestHosts": [
+        "divascans.org"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001031,
+    "name": "Eris Scans",
+    "baseUrl": "https://erisscans.com",
+    "lang": "en",
+    "version": "0.1.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/en/erisscans/res/mipmap-xhdpi/ic_launcher.png",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "kr",
+        "cn"
+      ],
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/erisscans/0.1.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "erisscans",
+      "sha256": "4bd3467e35a69e16b4dfff5c389f430dac1eb30721703f443bff6160f208564a",
+      "size": 20088,
+      "requestHosts": [
+        "erisscans.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001029,
+    "name": "펀비 (Funbe)",
+    "baseUrl": "https://012.funbe.org",
+    "lang": "ko",
+    "version": "0.1.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "iconUrl": "https://012.funbe.org/img/favicon_fb.png",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "kr"
+      ],
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "free"
+    },
+    "sourceCodeUrl": "../packages/funbe/0.1.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "funbe",
+      "sha256": "51baefc663ae4d33e9647f3b92ea7237a37943573465234f174f64f3155c43d5",
+      "size": 10273,
+      "requestHosts": [
+        "012.funbe.org"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
   }
 ]

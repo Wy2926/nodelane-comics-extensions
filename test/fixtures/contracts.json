@@ -1,5 +1,70 @@
 [
   {
+    "slug":"funbe","name":"Search uses the result container and ignores the unrelated board pager",
+    "method":"search","args":["별",1],
+    "responses":[{"body":"<html><body><div id='wt_list'><div id='bo_list'><div class='tcnt'>별 | 검색결과</div></div><div class='list-container'><div class='section-item'><div class='section-item-title'><a href='/별'>별</a></div></div></div></div><nav class='pg_wrap'><a href='?wpage=2'>2</a></nav></body></html>"}],
+    "expect":{"count":1,"name":"별","next":false,"query":{"stx":"별"}}
+  },
+  {
+    "slug":"funbe","name":"The complete Korean table retains special chapters and source dates",
+    "method":"detail","args":["https://012.funbe.org/sky"],"responses":[{"bodyFile":"funbe-detail.html"}],
+    "expect":{"name":"하늘","author":"구름","uploadDates":["2025-03-01",null]}
+  },
+  {
+    "slug":"funbe","name":"Bound chapter decodes UTF-8 HTML and preserves repeated page slots",
+    "method":"pages","args":["https://012.funbe.org/sky-1.html#funbe=12.34"],"responses":[{"bodyFile":"funbe-reader.html"}],
+    "expect":{"urls":["https://cdn.example.test/page?a=1&b=2","https://cdn.example.test/page?a=1&b=2"],"referer":"https://012.funbe.org/sky-1.html"}
+  },
+  {
+    "slug":"comicaso","name":"Offset search keeps a Unicode query and distinguishes the last page",
+    "method":"search","args":["雪 & +",2],
+    "responses":[{"jsonBody":{"html":"<div class='home-grid-item'><a class='card' href='/manga/sky'><h3>Langit</h3></a></div>","hasMore":false,"nextOffset":25}}],
+    "expect":{"count":1,"name":"Langit","next":false,"query":{"q":"雪 & +","offset":"24"}}
+  },
+  {
+    "slug":"comicaso","name":"A slider is a verification error before reader parsing",
+    "method":"pages","args":["https://comicaso.co/read/sky/10"],
+    "responses":[{"body":"<html><body><div data-detail-track></div></body></html>"}],"expectError":"滑块验证"
+  },
+  {
+    "slug":"comicaso","name":"Verified reader binds both IDs and preserves CDN query and duplicate slots",
+    "method":"pages","args":["https://comicaso.co/read/sky/10"],
+    "responses":[{"body":"<html><body><div id='reader-history-data' data-chapter-id='10' data-manga-slug='sky'></div><div id='reader-images'><img src='/p.jpg?x=1&amp;y=2'><img src='/p.jpg?x=1&amp;y=2'></div></body></html>"}],
+    "expect":{"urls":["https://comicaso.co/p.jpg?x=1&y=2","https://comicaso.co/p.jpg?x=1&y=2"]}
+  },
+  {
+    "slug":"erisscans","name":"Search filters aliases from the unfiltered website response",
+    "method":"search","args":["Moon",1],
+    "responses":[{"body":"<html><body><div id='searched_series_page'><button title='Sky, Blue Moon' data-type='manhwa'><a href='/series/sky/' title='Sky'></a></button><button title='Lake'><a href='/series/lake/' title='Lake'></a></button></div></body></html>"}],
+    "expect":{"count":1,"name":"Sky","next":false}
+  },
+  {
+    "slug":"erisscans","name":"Paid rows stay in the complete catalog; relative labels do not invent upload dates",
+    "method":"detail","args":["https://erisscans.com/series/sky/"],"responses":[{"bodyFile":"erisscans-detail.html"}],
+    "expect":{"name":"Sky","uploadDates":[null,"2025-03-02"]}
+  },
+  {
+    "slug":"erisscans","name":"Public chapter uses the reader CDN template instead of placeholder images",
+    "method":"pages","args":["https://erisscans.com/chapter/sky-a/"],"responses":[{"bodyFile":"erisscans-reader.html"}],
+    "expect":{"urls":["https://img.example.test/uploads/p.webp","https://img.example.test/uploads/p.webp"]}
+  },
+  {
+    "slug":"erisscans","name":"An early-access notice is not an empty reader",
+    "method":"pages","args":["https://erisscans.com/chapter/sky-b/"],
+    "responses":[{"body":"<html><head><link rel='canonical' href='/chapter/sky-b/'></head><body><span>This is an early access chapter.</span></body></html>"}],"expectError":"购买"
+  },
+  {
+    "slug":"divascans","name":"Split Flight records and all directory pages cross the DOM bridge",
+    "method":"detail","args":["https://divascans.org/series/comic/sky"],
+    "responses":[{"bodyFile":"divascans-detail-1.html"},{"bodyFile":"divascans-detail-2.html"}],
+    "expect":{"name":"Sky","status":"ongoing","uploadDates":["2025-02-02",null]}
+  },
+  {
+    "slug":"divascans","name":"Plain reader pages retain duplicate page slots",
+    "method":"pages","args":["https://divascans.org/series/comic/sky/chapter/1"],"responses":[{"bodyFile":"divascans-reader.html"}],
+    "expect":{"urls":["https://divascans.org/uploads/a.jpg","https://divascans.org/uploads/a.jpg"]}
+  },
+  {
     "slug":"hipmh","name":"Search preserves the keyword and collapses slug aliases on the requested page",
     "method":"search","args":["星 & 海+",2],
     "responses":[{"jsonBody":{"code":200,"data":{"page":2,"total":22,"total_pages":2,"data":[
