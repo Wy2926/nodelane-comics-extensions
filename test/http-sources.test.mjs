@@ -6,6 +6,43 @@ import {mockPlugin} from './helpers/runtime.mjs';
 const fixture = name => readFile(new URL('./fixtures/' + name, import.meta.url), 'utf8');
 const ok = body => ({statusCode:200, body});
 
+test('Akaza browse uses the site order and search only accepts a confirmed empty list', async () => {
+  const list = `<div class="listupd"><div class="bs"><div class="bsx"><a href="/manga/sky/" title="Sky"></a></div></div></div>`;
+  const next = '<div class="hpage"><a class="r" href="?page=2&amp;order=popular">Next</a></div>';
+  const empty = `<div class="releases"><h1>Search 'Sea'</h1></div><div class="listupd"><center><h3>Not Found</h3></center></div>`;
+  const bodies = [list + next, list, empty, empty.replace('Not Found', '')];
+  const {plugin, requests} = await mockPlugin('akazascans', (_, n) => ok(
+    `<html><body><div class="postbody"><div class="bixbox seriesearch">${bodies[n - 1]}</div></div></body></html>`));
+  assert.equal((await plugin.getPopular(1)).hasNextPage, true);
+  assert.equal((await plugin.getLatestUpdates(2)).hasNextPage, false);
+  assert.equal((await plugin.search('Sea', 1)).list.length, 0);
+  await assert.rejects(plugin.search('Sea', 1), /作品列表缺失/);
+  assert.deepEqual(requests.slice(0, 2).map(r => new URL(r.url).search), ['?order=popular&page=1', '?order=update&page=2']);
+});
+
+test('Akaza rejects a partial catalog and preserves the owner, edition and labels on retry', async () => {
+  const detail = await fixture('akazascans-detail.html');
+  const {plugin} = await mockPlugin('akazascans', (_, n) => ok(n === 1 ? detail.replace('class="first-chapter"', '') : detail));
+  await assert.rejects(plugin.getDetail('/manga/sky-2/'), /目录不完整/);
+  const {chapters} = await plugin.getDetail('/manga/sky-2/');
+  assert.deepEqual(Array.from(chapters, c => [c.name, c.url]), [
+    ['🔒 Special', 'https://akazascans.org/sky-chapter-1/?edition=B#nodelane-akazascans=sky-2'],
+    ['Chapter 0 - Prologue', 'https://akazascans.org/sky-chapter-1/?edition=A#nodelane-akazascans=sky-2'],
+  ]);
+});
+
+test('Akaza refuses a locked reader, a different work and inconsistent page slots', async () => {
+  const reader = await fixture('akazascans-reader.html');
+  const responses = [reader.replace('<body>', '<body><div class="lock-card"><p class="lock-status">Locked</p></div>'),
+    reader.replace('/manga/sky-2/', '/manga/other/'), reader.replace('<img src="https://img.example.test/last">', '')];
+  const {plugin, requests} = await mockPlugin('akazascans', (_, n) => ok(responses[n - 1]));
+  const url = 'https://akazascans.org/sky-chapter-1/?edition=A';
+  for (const error of [/已锁定/, /不属于所选作品/, /清单不一致/]) {
+    await assert.rejects(plugin.getPageList(url + '#nodelane-akazascans=sky-2'), error);
+  }
+  assert.ok(requests.every(r => r.url === url));
+});
+
 test('Funbe uses weekday offsets, retains shared cards once, and rejects a missing column or a different episode', async () => {
   const columns = Array.from({length:8}, (_, day) => `<ul data-xday="${day}">
     <li class="section-item"><div class="section-item-title"><a href="/sky[별]?edition=B">Sky</a></div></li></ul>`);

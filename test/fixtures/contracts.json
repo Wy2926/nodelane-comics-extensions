@@ -1,5 +1,23 @@
 [
   {
+    "slug":"akazascans","name":"WordPress search keeps the term and advances to the next numbered page",
+    "method":"search","args":["Sky & 海",2],
+    "responses":[{"body":"<html><body><div class='postbody'><div class='bixbox'><div class='releases'><h1>Search 'Sky &amp; 海'</h1></div><div class='listupd'><div class='bs'><div class='bsx'><a href='/manga/sky-2/'><div class='tt'>Sky &amp; Sea</div></a></div></div></div><div class='pagination'><a class='next' href='/page/3/?s=Sky+%26+%E6%B5%B7'>Next</a></div></div></div></body></html>"}],
+    "expect":{"count":1,"name":"Sky & Sea","next":true,"query":{"s":"Sky & 海"}}
+  },
+  {
+    "slug":"akazascans","name":"The static directory retains different editions and only absolute upload dates",
+    "method":"detail","args":["/manga/sky-2/"],"responses":[{"bodyFile":"akazascans-detail.html"}],
+    "expect":{"count":2,"name":"Sky & Sea","hasCover":true,"author":"River","status":"ongoing","uploadDates":["2025-02-28",null]}
+  },
+  {
+    "slug":"akazascans","name":"The public reader confirms its parent and mirrors each page including repeated slots",
+    "method":"pages","args":["/sky-chapter-1/?edition=A#nodelane-akazascans=sky-2"],
+    "responses":[{"bodyFile":"akazascans-reader.html"}],
+    "expect":{"count":3,"urls":["https://akazascans.org/art/first?v=A&b=2","https://akazascans.org/art/first?v=A&b=2","https://img.example.test/last"],
+      "referer":"https://akazascans.org/sky-chapter-1/?edition=A"}
+  },
+  {
     "slug":"webtoons-zh-hant","name":"CANVAS consumes its final cursor and preserves publication dates for special episodes",
     "method":"detail","args":["/zh-hant/canvas/sky/list?title_no=42"],
     "responses":[{"bodyFile":"webtoons-detail.html"},

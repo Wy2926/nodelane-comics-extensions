@@ -1,0 +1,45 @@
+{
+  "slug": "akazascans",
+  "id": 86001040,
+  "name": "Akaza Scans",
+  "baseUrl": "https://akazascans.org",
+  "lang": "en",
+  "version": "0.1.0",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "isNsfw": false,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/en/akazascans/res/mipmap-xhdpi/ic_launcher.png",
+  "license": "GPL-3.0-only",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "jp",
+      "kr",
+      "cn"
+    ],
+    "formats": [
+      "page",
+      "vertical"
+    ],
+    "pricing": "partial"
+  },
+  "files": [
+    "gigaviewer-license.js",
+    "http-source.js",
+    "extension.js"
+  ],
+  "entryClass": "AkazaScans",
+  "requestHosts": [
+    "akazascans.org"
+  ],
+  "requires": [],
+  "capabilities": [
+    "popular",
+    "latest",
+    "search",
+    "details",
+    "pages"
+  ],
+  "enabled": true
+}

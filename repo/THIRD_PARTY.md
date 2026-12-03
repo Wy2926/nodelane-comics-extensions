@@ -77,6 +77,14 @@ NodeLane 分发版本 `0.2.0` 使用 Keiyoushi Jinmantiantang **1.6.64** 原包�
 
 ## 接口参考
 
+### Akaza Scans JS 来源
+
+[`src/akazascans/`](src/akazascans/) 参考 [Keiyoushi Akaza Scans 1.6.2](https://github.com/keiyoushi/extensions-source/tree/b4f9106a5994790caef12a7744c85fb43c9b9249/src/en/akazascans) 和同版 [MangaThemesia](https://github.com/keiyoushi/extensions-source/tree/b4f9106a5994790caef12a7744c85fb43c9b9249/lib-multisrc/mangathemesia) 的列表、详情和目录选择器。原版权归 2015 Javier Tomás 与 Keiyoushi/Tachiyomi 贡献者，[Apache-2.0 声明](shared/gigaviewer-license.js)随 JS 分发。图标与 `SAFE` 标记来自该提交。
+
+章节与作品绑定、公共 DOM 与 `ts_reader.run` 图片清单核对，参考 [NodeLane 浏览器版 Akaza Scans](https://github.com/Wy2926/node-comics/tree/1c5dca89e1ec52f4b865ac78900477fcaaef6032/apps/extension/src/sources/sites/akazascans)及其 MangaThemesia 解析；MProvider 适配由 NodeLane Comics 项目及贡献者以 GPL-3.0-only 分发。卡片资料依据[源站目录](https://akazascans.org/manga/)的 Manga／Manhwa／Manhua 分类、公开页漫与条漫正文及金币锁章。
+
+对照的[原版 APK](https://github.com/keiyoushi/extensions/releases/download/b4f9106-0/tachiyomi-en.akazascans-v1.6.2.apk)（上游 ID `8513894820944573933`，149951 字节，SHA-256 `efc6ad14ed7239fed46a49a5c772b60926f5906ac97afbb28a193c963db21c7b`）已在 MuMu 的 App Mihon 桥打开公开章节；其热门首屏为网页第 2 页的 4 部作品。原包仅作对照，不随 JS 分发。
+
 ### BatCave JS 来源
 
 [`src/batcave/`](src/batcave/) 移植 [NodeLane 浏览器版 BatCave](https://github.com/Wy2926/node-comics/tree/fc8f5a2bc7b17f2f2814b29e8a1a2dea614d8f29/apps/extension/src/sources/sites/batcave) 的作品／阅读地址、搜索、内嵌目录、正文页数和父作品识别规则。原代码归 NodeLane Comics 项目及贡献者，GPL-3.0-only；App 版使用 MProvider，另实现长按卡片与 URL 摘要，不打包浏览器运行时。

@@ -1,5 +1,50 @@
 [
   {
+    "id": 86001040,
+    "name": "Akaza Scans",
+    "baseUrl": "https://akazascans.org",
+    "lang": "en",
+    "version": "0.1.0",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/en/akazascans/res/mipmap-xhdpi/ic_launcher.png",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "jp",
+        "kr",
+        "cn"
+      ],
+      "formats": [
+        "page",
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/akazascans/0.1.0.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "akazascans",
+      "sha256": "f9224ac617d286076e2b4b03b597bf999d690dee54149019eb40803d5bb95518",
+      "size": 21935,
+      "requestHosts": [
+        "akazascans.org"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
     "id": 86001009,
     "name": "Asura Scans",
     "baseUrl": "https://asurascans.com",
