@@ -1,8 +1,8 @@
 # Comix
 
-NodeLane 版本 **0.4.0**，来源 ID `86001001`。从归档 0.2.3 恢复 GPL-3.0-only JavaScript 实现，参考 PC node-comics 的网页上下文请求方式；不移植 Chrome 扩展运行时，不修改 App。
+来源 ID `86001001`。采用 GPL-3.0-only JavaScript 实现，参考 PC node-comics 的网页上下文请求方式。
 
-`sourceCodeLanguage: 1` 选择既有 JS 运行时，入口仍为 `MProvider`。每次调用 `evaluateJavascriptViaWebview(url, headers, scripts, 120)` 打开一个临时隐藏页面，注入随插件打包的脚本，在页面内签名并执行同源 `fetch`，通过 `setResponse` 一次性返回完整结果。宿主收到结果或等待超时后销毁页面；不是复用用户可见标签页，也没有浏览器书架导入按钮。
+普通来源通过 `MProvider` 调用 `evaluateJavascriptViaWebview(url, headers, scripts, 120)`，在临时页面内执行同源 `fetch`，通过 `setResponse` 返回完整结果。支持漫画预览的 App 也可从可见的作品页、章节或长按卡片加入书架；预览仅读取作品资料。
 
 热门、最新和搜索打开 `/browse`；详情和图片清单打开作品页，避免提前加载章节图片。先等待 Comix 自身验证结束且真实目录／作品列表出现；已就绪则立即请求，不固定延时。`waf-captcha-solved` 同源通知仅唤醒状态检查，不单独放行。验证等待上限 60 秒，每 250 毫秒检查状态；完成或失败时清理监听与定时器。
 

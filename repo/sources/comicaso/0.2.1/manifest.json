@@ -1,0 +1,43 @@
+{
+  "slug": "comicaso",
+  "id": 86001030,
+  "name": "Comicaso",
+  "baseUrl": "https://comicaso.co",
+  "lang": "id",
+  "version": "0.2.1",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "isNsfw": true,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/id/comicaso/res/mipmap-xhdpi/ic_launcher.png",
+  "license": "GPL-3.0-only",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "jp",
+      "kr",
+      "cn"
+    ],
+    "pricing": "free"
+  },
+  "files": [
+    "gigaviewer-license.js",
+    "http-source.js",
+    "browser-dom.js",
+    "extension.js"
+  ],
+  "entryClass": "Comicaso",
+  "requestHosts": [
+    "comicaso.co"
+  ],
+  "requires": [],
+  "capabilities": [
+    "popular",
+    "latest",
+    "search",
+    "details",
+    "pages",
+    "browser.manga-preview.v1"
+  ],
+  "enabled": true
+}

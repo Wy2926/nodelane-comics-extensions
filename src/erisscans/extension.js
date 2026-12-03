@@ -14,6 +14,23 @@ function bookFrom(card) {
 }
 
 class ErisScans extends HttpSource {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const book = /^\/series\/([^/]+)\/?$/;
+    const fromPage = book.exec(p.canonical?.pathname);
+    const owner = p.one('#chapter_header a[href*="/series/"]');
+    const series = book.exec(p.target.pathname) || fromPage || book.exec(p.href(owner)?.pathname);
+    if (!series) return null;
+    if (fromPage && (!p.anchor || !book.test(p.target.pathname)) && !p.one('#chapters')) return null;
+    if (!book.test(p.target.pathname) && !p.target.pathname.startsWith('/chapter/' + series[1] + '-')) return null;
+    if (p.anchor?.closest('[data-type="novel" i]')) return null;
+    return p.series(series[0], {
+      title:'h1', image:'meta[property="og:image"]', chapters:'#chapters',
+      cards:['.poster-grid > button, .latest-poster, #searched_series_page > button', 'a[href*="/series/"][title]'],
+      parent:'#chapter_header a[href*="/series/"]',
+    });
+  }
   async listing(page, path, selector, term = '') {
     checkPage(page);
     if (page > 1) return {list:[], hasNextPage:false};

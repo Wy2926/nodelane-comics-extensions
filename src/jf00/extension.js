@@ -33,6 +33,29 @@ function pageNumber(href, keyword) {
   return m[2] ? Number(m[2]) : 1;
 }
 class SourceExtension extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const m = /^\/(comic|chapter)_([1-9]\d*)(?:_([1-9]\d*))?\.html$/.exec(p.target.pathname);
+    if (!m || (m[1] === 'chapter') !== Boolean(m[3])) return null;
+    if (p.anchor && !m[3]) return p.card('.comic-item', 'h3 a');
+    const link = '/comic_' + m[2] + '.html';
+    if (p.page.pathname === link && p.canonical?.pathname === link) {
+      if (p.anchor && !p.anchor.closest('#chapter-list .chapter-item')) return null;
+      return p.result(link + p.page.search, p.text(p.one('.comic-meta-info h1')), p.one('.comic-cover-large img'), p.text(p.anchor));
+    }
+    if (p.anchor || !m[3]) return null;
+    // 该站结构化导航有无协议的 www 地址；章节和父作品均须与路径中的编号互证。
+    const crumbUrl = raw => p.local(raw?.replace(/^www\.00jf\.com\//, 'https://www.00jf.com/'));
+    for (const el of p.doc.querySelectorAll('script[type="application/ld+json"]')) {
+      const data = JSON.parse(el.textContent);
+      if (data['@type'] !== 'BreadcrumbList') continue;
+      const parent = data.itemListElement.find(e => e.position === 2), current = data.itemListElement.find(e => e.position === 3);
+      if (crumbUrl(parent?.item)?.pathname === link && crumbUrl(current?.item)?.pathname === p.target.pathname)
+        return p.result(link, parent.name, null, current.name);
+    }
+    return null;
+  }
   constructor() { super(); this.client = new Client({timeout:25, connectTimeout:10}); }
   get supportsLatest() { return true; }
   getHeaders() { return {Referer: ORIGIN + '/'}; }

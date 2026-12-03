@@ -50,6 +50,28 @@ function pagination(data, rows, page) {
     '列表与总数不一致');
 }
 class Hipmh extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const m = /^\/(?:zh\/)?works\/([A-Za-z0-9_]+)(?:-[^/]+)?\/?$/.exec(p.target.pathname);
+    if (!m) return null;
+    const link = '/works/' + m[1];
+    if (p.anchor) {
+      const img = p.one('img', p.anchor);
+      return p.result(link, p.text(p.one('h2,h3', p.anchor)) || img?.alt, img);
+    }
+    // 网站别名包含标题，收藏只用站点配置和 URL 共同确认的 mid。
+    const cfg = p.one('#chapters-config')?.dataset;
+    if (!cfg || cfg.mid !== m[1] || btoa('m:' + cfg.mangaId).replace(/=+$/, '') !== m[1]) return null;
+    return p.result(link, cfg.title, p.one('meta[property="og:image"]'));
+  }
+  async resolveBrowserManga(url) {
+    const m = /^https:\/\/m\.hipmh\.com\/(?:zh\/)?works\/([^/?#]+)\/?(?:[?#].*)?$/.exec(url);
+    if (!m) return null;
+    const {mid, owner} = identity(m[1]), info = await this.api('manga', {mid});
+    check(String(info.id) === owner && info.title?.trim(), '作品摘要归属不符');
+    return {link:HOME + '/works/' + mid, name:info.title.trim(), imageUrl:cover(info)};
+  }
   constructor() { super(); this.client = new Client({timeout:25}); }
   get supportsLatest() { return true; }
   getHeaders() { return {Referer:HOME + '/'}; }

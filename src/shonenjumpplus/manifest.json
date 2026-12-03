@@ -4,7 +4,7 @@
   "name": "少年ジャンプ＋",
   "baseUrl": "https://shonenjumpplus.com",
   "lang": "ja",
-  "version": "0.1.1",
+  "version": "0.2.1",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.2.0",
@@ -14,10 +14,10 @@
   "notes": "集英社日语连载；可读公开话，付费话与单行本按源站权限开放。",
   "catalogMetadata": {"schema":1,"regions":["jp"],"formats":["page"],"pricing":"partial"},
   "license": "GPL-3.0-only",
-  "files": ["gigaviewer-license.js", "gigaviewer.js", "extension.js"],
+  "files": ["gigaviewer-license.js", "browser-dom.js", "gigaviewer.js", "extension.js"],
   "entryClass": "SourceExtension",
   "requestHosts": ["shonenjumpplus.com"],
   "requires": ["image.tile-transpose.v1"],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }

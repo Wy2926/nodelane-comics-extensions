@@ -34,6 +34,15 @@ function nxDate(text) {
     ? String(date.getTime()) : '';
 }
 class SourceExtension extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const m = /^(\/comics\/[1-9]\d*)(?:\/chapters\/[1-9]\d*)?\/?$/.exec(p.target.pathname);
+    return m ? p.series(m[1], {
+      title:'#comic-title', image:'section[aria-labelledby="comic-title"] img', chapters:'[data-chapter-list]',
+      cards:['a.comic-link:not([data-cover-ad])', 'a.comic-link', 'h3'], parent:'#comic-reader a[data-reader-detail]',
+    }) : null;
+  }
   constructor() { super(); this.client = new Client({timeout:25, connectTimeout:10}); }
   get supportsLatest() { return true; }
   getHeaders() { return {Referer:NX_ORIGIN + '/'}; }

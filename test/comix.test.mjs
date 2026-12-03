@@ -37,7 +37,7 @@ function readyPage(url, {hasChapters = true, rows = true, scripts = html} = {}) 
 
 async function runtime(respond, options = {}) {
     const sessions = [], requests = [];
-    const plugin = await loadPlugin('comix', class { constructor() { throw Error('Ordinary HTTP must not be used'); } }, {
+    const plugin = await loadPlugin('comix', class { get() { throw Error('Ordinary HTTP must not be used'); } }, {
         ...(options.capabilities ? {NodeLane: {capabilities: options.capabilities}} : {}),
         evaluateJavascriptViaWebview: async (url, headers, scripts, timeout) => {
             const session = {url, headers, scripts, timeout, replies: [], disposed: false, polls: 0};

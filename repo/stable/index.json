@@ -5,7 +5,7 @@
     "baseUrl": "https://asurascans.com",
     "apiUrl": "https://api.asurascans.com/api",
     "lang": "en",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -29,13 +29,13 @@
       ],
       "pricing": "partial"
     },
-    "sourceCodeUrl": "../packages/asurascans/0.1.1.js",
+    "sourceCodeUrl": "../packages/asurascans/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "asurascans",
-      "sha256": "3ff17839ad333217a8833684b942116dcf011ea9db6c4f129843e34b30a17410",
-      "size": 25297,
+      "sha256": "8ae00740d6dff4f632b156941dc9672b0d738d6e710ec0430f7364506871bbd4",
+      "size": 31055,
       "requestHosts": [
         "asurascans.com",
         "api.asurascans.com"
@@ -46,7 +46,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -57,7 +58,7 @@
     "baseUrl": "https://cn.baozimh.com",
     "apiUrl": "",
     "lang": "zh",
-    "version": "0.1.6",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -85,13 +86,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/baozimh/0.1.6.js",
+    "sourceCodeUrl": "../packages/baozimh/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "baozimh",
-      "sha256": "e00601876f6470ee0401bc3d8b5c807eb2290fe10bbb8deaf54f762fcd944b50",
-      "size": 30486,
+      "sha256": "ad6484069880cec1209fc988c578b13763c05a9cade0d877d06560e1a90f3ab9",
+      "size": 34987,
       "requestHosts": [
         "cn.baozimh.com",
         "tw.twbzmg.com",
@@ -107,7 +108,96 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001028,
+    "name": "BatCave",
+    "baseUrl": "https://batcave.biz",
+    "lang": "en",
+    "version": "0.1.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "typeSource": "single",
+    "isNsfw": false,
+    "hasCloudflare": true,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/14e223961447ab0b21634d78ced6e49300613704/src/en/batcave/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "英文欧美漫画，支持站内列表、章节阅读与浏览器作品预览。",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "western"
+      ],
+      "formats": [
+        "page"
+      ],
+      "pricing": "free"
+    },
+    "sourceCodeUrl": "../packages/batcave/0.1.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "batcave",
+      "sha256": "7a79c6be1597b5b22f9162c2dd3d0cfff31c386dae7847537ea3f2ae46c3d32d",
+      "size": 23939,
+      "requestHosts": [
+        "batcave.biz"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages",
+        "browser.manga-preview.v1"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001030,
+    "name": "Comicaso",
+    "baseUrl": "https://comicaso.co",
+    "lang": "id",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/id/comicaso/res/mipmap-xhdpi/ic_launcher.png",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "jp",
+        "kr",
+        "cn"
+      ],
+      "pricing": "free"
+    },
+    "sourceCodeUrl": "../packages/comicaso/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "comicaso",
+      "sha256": "03c571470b78751174cfb952a161f8a9de4ada74938b7bdfb11a28810574d656",
+      "size": 23474,
+      "requestHosts": [
+        "comicaso.co"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -117,7 +207,7 @@
     "name": "Seasons",
     "baseUrl": "https://comic-seasons.com",
     "lang": "ja",
-    "version": "0.1.2",
+    "version": "0.2.1",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.2.0",
@@ -138,13 +228,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/comicseasons/0.1.2.js",
+    "sourceCodeUrl": "../packages/comicseasons/0.2.1.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "comicseasons",
-      "sha256": "5899ed450d7e27437e5b8b7dd8b1a3319d4c149f17df33564cc391e67c9a16b8",
-      "size": 24205,
+      "sha256": "3bb35bb84fa9c0f0c49cd37de4a7349f4172e8ef7f4f79f1f9816a0dc41466c9",
+      "size": 29628,
       "requestHosts": [
         "comic-seasons.com"
       ],
@@ -156,7 +246,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -174,7 +265,7 @@
     "isNsfw": true,
     "isFullData": false,
     "hasCloudflare": true,
-    "version": "0.4.0",
+    "version": "0.5.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -198,13 +289,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/comix/0.4.0.js",
+    "sourceCodeUrl": "../packages/comix/0.5.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "comix",
-      "sha256": "2afc914297ffa7c1171f53cf6c64e401d6e163aa217692b15bb6f3e6cb2539cb",
-      "size": 30744,
+      "sha256": "8db39af91a0348168493178aecea261de9cfc0ff9f64208219d2ddbba2b8b22c",
+      "size": 32644,
       "requestHosts": [
         "comix.to"
       ],
@@ -216,7 +307,95 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001032,
+    "name": "Diva Scans",
+    "baseUrl": "https://divascans.org",
+    "lang": "en",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "iconUrl": "https://divascans.org/favicon.ico",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "kr"
+      ],
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/divascans/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "divascans",
+      "sha256": "a82df19fcbf20172736c46111cf7af0c5cc4a547736104d791b376ae4146dde2",
+      "size": 26484,
+      "requestHosts": [
+        "divascans.org"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages",
+        "browser.manga-preview.v1"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001031,
+    "name": "Eris Scans",
+    "baseUrl": "https://erisscans.com",
+    "lang": "en",
+    "version": "0.2.0",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/en/erisscans/res/mipmap-xhdpi/ic_launcher.png",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "kr",
+        "cn"
+      ],
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/erisscans/0.2.0.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "erisscans",
+      "sha256": "4d02a76d1a27d472221e9901add9c9ac454706a4731f06e1cf6e41abe2ad9563",
+      "size": 24243,
+      "requestHosts": [
+        "erisscans.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -226,7 +405,7 @@
     "name": "FEEL web",
     "baseUrl": "https://feelweb.jp",
     "lang": "ja",
-    "version": "0.1.1",
+    "version": "0.2.1",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.2.0",
@@ -244,13 +423,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/feelweb/0.1.1.js",
+    "sourceCodeUrl": "../packages/feelweb/0.2.1.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "feelweb",
-      "sha256": "3f5befec5537857e849a372c5d876fe65ed40154d06f82a73f69dec5438984b1",
-      "size": 23502,
+      "sha256": "f57684891955318f7eed9e12287e4e0fdf87bb89aa9e3aa3e263b8de2f2790a3",
+      "size": 28925,
       "requestHosts": [
         "feelweb.jp"
       ],
@@ -262,7 +441,51 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001029,
+    "name": "펀비 (Funbe)",
+    "baseUrl": "https://012.funbe.org",
+    "lang": "ko",
+    "version": "0.2.0",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "iconUrl": "https://012.funbe.org/img/favicon_fb.png",
+    "catalogMetadata": {
+      "schema": 1,
+      "regions": [
+        "kr"
+      ],
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "free"
+    },
+    "sourceCodeUrl": "../packages/funbe/0.2.0.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "funbe",
+      "sha256": "4775c036719a166683b9e24d972b6f89f2153c436896f8665964993cddc3d726",
+      "size": 14695,
+      "requestHosts": [
+        "012.funbe.org"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -273,7 +496,7 @@
     "baseUrl": "https://www.guazimanhua.com",
     "apiUrl": "",
     "lang": "zh",
-    "version": "0.1.3",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -302,13 +525,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/guazimanhua/0.1.3.js",
+    "sourceCodeUrl": "../packages/guazimanhua/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "guazimanhua",
-      "sha256": "8b7c3a72029578490fedbaa1cc8760c2a40329cac54730d6504039a59d144578",
-      "size": 16220,
+      "sha256": "112e66bfdba830c531ab3ab3b0ad961c1652912ec797be948b49821a1813ea1e",
+      "size": 21198,
       "requestHosts": [
         "www.guazimanhua.com"
       ],
@@ -318,7 +541,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -329,7 +553,7 @@
     "baseUrl": "https://hachiraw.net",
     "apiUrl": "",
     "lang": "ja",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -352,13 +576,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/hachiraw/0.1.0.js",
+    "sourceCodeUrl": "../packages/hachiraw/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "hachiraw",
-      "sha256": "12e6ec6a7a91f2026c52a489c4c647637006a224e8064f78df05bfdc559662a6",
-      "size": 14317,
+      "sha256": "d8e1a681e3ab1e7d13cfdb027fd902abd26f3250c33d18827f14345cd8615f29",
+      "size": 18186,
       "requestHosts": [
         "hachiraw.net"
       ],
@@ -368,7 +592,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -379,7 +604,7 @@
     "baseUrl": "https://m.hipmh.com",
     "apiUrl": "https://hipapi1.s3file.top",
     "lang": "zh",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -399,13 +624,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/hipmh/0.1.0.js",
+    "sourceCodeUrl": "../packages/hipmh/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "hipmh",
-      "sha256": "5b2051eb8765fc0b08eb922f528a9496ed2826ac959bfb98eb727046df374e2a",
-      "size": 11471,
+      "sha256": "07dcf9b42543b0273c9b9a35ebb999d957d393a7dfeb48aefa53f17feb3fac15",
+      "size": 15798,
       "requestHosts": [
         "m.hipmh.com",
         "hipapi1.s3file.top",
@@ -417,7 +642,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -427,7 +653,7 @@
     "name": "漫画猫",
     "baseUrl": "https://www.00jf.com",
     "lang": "zh",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -450,13 +676,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/jf00/0.1.0.js",
+    "sourceCodeUrl": "../packages/jf00/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "jf00",
-      "sha256": "28576f661e9cee52306aa3d0a47e34282e5a9d5e2a7d4e80c91fb2a8fc130095",
-      "size": 8269,
+      "sha256": "d6e1b256d57021bf2c8d49a5dfa48e5ad5d1a6a614653f7343dc08858a4a908b",
+      "size": 12898,
       "requestHosts": [
         "www.00jf.com"
       ],
@@ -466,7 +692,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -538,7 +765,7 @@
     "baseUrl": "https://manga18fx.com",
     "apiUrl": "",
     "lang": "all",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -560,13 +787,13 @@
       "creations": [],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/manga18fx/0.1.2.js",
+    "sourceCodeUrl": "../packages/manga18fx/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "manga18fx",
-      "sha256": "c545b52d128f4553026e206ddfe317e0b5e18934e170365c0c48cbb6aab09715",
-      "size": 28227,
+      "sha256": "3b889a8a0d4da5a0c9424d767d561ad1595c7a66a6aaba0eed8342871d7c8cd2",
+      "size": 31892,
       "requestHosts": [
         "manga18fx.com"
       ],
@@ -576,7 +803,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -741,7 +969,7 @@
     "name": "MangaPill",
     "baseUrl": "https://mangapill.com",
     "lang": "en",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -763,13 +991,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/mangapill/0.1.0.js",
+    "sourceCodeUrl": "../packages/mangapill/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "mangapill",
-      "sha256": "5c04055707fd91c47115e9a603e6947eb206b95d3ed26080a11ff9ababf3ab67",
-      "size": 8798,
+      "sha256": "b804382130447915bb07fbe41bb1afc602c7d536c6b23cb9b27c18203901f8b4",
+      "size": 12459,
       "requestHosts": [
         "mangapill.com"
       ],
@@ -779,7 +1007,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -835,7 +1064,7 @@
     "baseUrl": "https://newxtoon5.com",
     "apiUrl": "",
     "lang": "ko",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -856,13 +1085,13 @@
       "creations": [],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/newxtoon/0.1.0.js",
+    "sourceCodeUrl": "../packages/newxtoon/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "newxtoon",
-      "sha256": "4fbca6e0e3e4e2e334ac3797963fe778de7c39ef2cde9f2053096069d44f6587",
-      "size": 10265,
+      "sha256": "077acfeb9dfa5046eb9693bf13f514f2ea7e2310b6517d0ccf642703dbe814b2",
+      "size": 13931,
       "requestHosts": [
         "newxtoon5.com"
       ],
@@ -872,7 +1101,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -883,7 +1113,7 @@
     "baseUrl": "https://omegascans.org",
     "apiUrl": "https://api.omegascans.org",
     "lang": "en",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -903,13 +1133,13 @@
       ],
       "pricing": "partial"
     },
-    "sourceCodeUrl": "../packages/omegascans/0.1.0.js",
+    "sourceCodeUrl": "../packages/omegascans/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "omegascans",
-      "sha256": "b0b2207f94feb7edf59b77585ffa581ef473470d5482c821b85d12920ae7aabb",
-      "size": 22254,
+      "sha256": "b95f4eefacf1cfe5c36e2ee60550a2e0664078243548f7f2854d4ba215f4bea4",
+      "size": 28822,
       "requestHosts": [
         "omegascans.org",
         "api.omegascans.org"
@@ -920,7 +1150,56 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001026,
+    "name": "Pixiv",
+    "baseUrl": "https://www.pixiv.net",
+    "apiUrl": "",
+    "lang": "all",
+    "version": "0.2.0",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "isFullData": false,
+    "typeSource": "single",
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/pixiv/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "漫画日榜、最新、标签搜索或粘贴投稿／系列网址。登录请使用 App 浏览器；可见性以 Pixiv 返回的结果为准。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "page"
+      ],
+      "creations": [
+        "fan"
+      ],
+      "pricing": "free"
+    },
+    "sourceCodeUrl": "../packages/pixiv/0.2.0.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "pixiv",
+      "sha256": "14d1eb892bf49b0bf901bd5c3648763995179bd97d9639a164f283d300d8dd3a",
+      "size": 15821,
+      "requestHosts": [
+        "www.pixiv.net"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -982,7 +1261,7 @@
     "baseUrl": "https://readcomicsonline.ru",
     "apiUrl": "",
     "lang": "en",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -1006,13 +1285,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/readcomicsonline/0.1.1.js",
+    "sourceCodeUrl": "../packages/readcomicsonline/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "readcomicsonline",
-      "sha256": "8cfa247edeb4bcd218d7a2fe11a618cf02dd0d43644f15cb0d0f3b101f7a5eda",
-      "size": 26560,
+      "sha256": "8f3fa60f7d398adc6184652e62d12b2ce22815be3e210e26b38909cddc9d6bac",
+      "size": 30271,
       "requestHosts": [
         "readcomicsonline.ru"
       ],
@@ -1022,7 +1301,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -1033,7 +1313,7 @@
     "baseUrl": "https://ridibooks.com",
     "apiUrl": "",
     "lang": "ko",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -1059,13 +1339,13 @@
       ],
       "pricing": "partial"
     },
-    "sourceCodeUrl": "../packages/ridibooks/0.1.1.js",
+    "sourceCodeUrl": "../packages/ridibooks/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "ridibooks",
-      "sha256": "76c37779ac5c6077257a6895fbcbc6c14c089c1f59675d000e8b7c562e32aa67",
-      "size": 18250,
+      "sha256": "6a8504c865cea07ed9c0999ec8141592ca819775b2beeea9ffb381d374d4175b",
+      "size": 20927,
       "requestHosts": [
         "ridibooks.com",
         "api.ridibooks.com"
@@ -1076,7 +1356,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -1087,7 +1368,7 @@
     "baseUrl": "https://s2read.com",
     "apiUrl": "",
     "lang": "en",
-    "version": "0.1.7",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -1115,13 +1396,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/s2read/0.1.7.js",
+    "sourceCodeUrl": "../packages/s2read/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "s2read",
-      "sha256": "1793b1d9a52ffa2df2c69483689c8161ca9c014023c271291847e474916a606f",
-      "size": 9975,
+      "sha256": "73f1874be70bdbdd7649fe4ca2759eb828927da346b4a2761bb776eef4856efa",
+      "size": 13757,
       "requestHosts": [
         "s2read.com"
       ],
@@ -1131,7 +1412,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -1141,7 +1423,7 @@
     "name": "少年ジャンプ＋",
     "baseUrl": "https://shonenjumpplus.com",
     "lang": "ja",
-    "version": "0.1.1",
+    "version": "0.2.1",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.2.0",
@@ -1159,13 +1441,13 @@
       ],
       "pricing": "partial"
     },
-    "sourceCodeUrl": "../packages/shonenjumpplus/0.1.1.js",
+    "sourceCodeUrl": "../packages/shonenjumpplus/0.2.1.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "shonenjumpplus",
-      "sha256": "0e264a82496236a5b9a7fcafe746a1a2034ae6c39bb842f40055645ba4cc5bd7",
-      "size": 24388,
+      "sha256": "d4953fe62a6af990404a8ffffcc11aa194bfb45c464e9458339a7e74d63a7339",
+      "size": 29811,
       "requestHosts": [
         "shonenjumpplus.com"
       ],
@@ -1177,7 +1459,8 @@
         "latest",
         "search",
         "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }
@@ -1233,7 +1516,7 @@
     "baseUrl": "https://weloma.net",
     "apiUrl": "",
     "lang": "ja",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "itemType": 0,
     "sourceCodeLanguage": 1,
     "appMinVerReq": "0.1.0",
@@ -1253,13 +1536,13 @@
       ],
       "pricing": "free"
     },
-    "sourceCodeUrl": "../packages/weloma/0.1.0.js",
+    "sourceCodeUrl": "../packages/weloma/0.2.0.js",
     "nodelane": {
       "schema": 1,
       "repositoryId": "net.nodelane.extensions",
       "slug": "weloma",
-      "sha256": "aff71cfc78ce3b2299472f2115e4c2fd3e9a266f53ceef59268d8efa622dd7b4",
-      "size": 23126,
+      "sha256": "6feb08d9318d324fb28230263f95b53e41ec59d2ab1918155d35376bc92328d1",
+      "size": 27822,
       "requestHosts": [
         "weloma.net"
       ],
@@ -1269,181 +1552,8 @@
         "latest",
         "search",
         "details",
-        "pages"
-      ],
-      "license": "GPL-3.0-only"
-    }
-  },
-  {
-    "id": 86001026,
-    "name": "Pixiv",
-    "baseUrl": "https://www.pixiv.net",
-    "apiUrl": "",
-    "lang": "all",
-    "version": "0.1.2",
-    "itemType": 0,
-    "sourceCodeLanguage": 1,
-    "appMinVerReq": "0.1.0",
-    "isNsfw": true,
-    "hasCloudflare": false,
-    "isFullData": false,
-    "typeSource": "single",
-    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/pixiv/res/mipmap-xhdpi/ic_launcher.png",
-    "notes": "漫画日榜、最新、标签搜索或粘贴投稿／系列网址。登录请使用 App 浏览器；可见性以 Pixiv 返回的结果为准。",
-    "catalogMetadata": {
-      "schema": 1,
-      "formats": [
-        "page"
-      ],
-      "creations": [
-        "fan"
-      ],
-      "pricing": "free"
-    },
-    "sourceCodeUrl": "../packages/pixiv/0.1.2.js",
-    "nodelane": {
-      "schema": 1,
-      "repositoryId": "net.nodelane.extensions",
-      "slug": "pixiv",
-      "sha256": "9ba7f7b5c970985f9efa09ed10c8a5a83201376ee17c408c9e591aa72635f3cf",
-      "size": 9113,
-      "requestHosts": [
-        "www.pixiv.net"
-      ],
-      "requires": [],
-      "capabilities": [
-        "popular",
-        "latest",
-        "search",
-        "details",
-        "pages"
-      ],
-      "license": "GPL-3.0-only"
-    }
-  },
-  {
-    "id": 86001032,
-    "name": "Diva Scans",
-    "baseUrl": "https://divascans.org",
-    "lang": "en",
-    "version": "0.1.2",
-    "itemType": 0,
-    "sourceCodeLanguage": 1,
-    "appMinVerReq": "0.1.0",
-    "isNsfw": true,
-    "iconUrl": "https://divascans.org/favicon.ico",
-    "catalogMetadata": {
-      "schema": 1,
-      "regions": [
-        "kr"
-      ],
-      "formats": [
-        "vertical"
-      ],
-      "pricing": "partial"
-    },
-    "sourceCodeUrl": "../packages/divascans/0.1.2.js",
-    "nodelane": {
-      "schema": 1,
-      "repositoryId": "net.nodelane.extensions",
-      "slug": "divascans",
-      "sha256": "dbc6e36c0dfa0d6a32c7b185360a34a3d88753138bc674d15a4d5bc5355339a6",
-      "size": 21070,
-      "requestHosts": [
-        "divascans.org"
-      ],
-      "requires": [],
-      "capabilities": [
-        "popular",
-        "latest",
-        "search",
-        "details",
-        "pages"
-      ],
-      "license": "GPL-3.0-only"
-    }
-  },
-  {
-    "id": 86001031,
-    "name": "Eris Scans",
-    "baseUrl": "https://erisscans.com",
-    "lang": "en",
-    "version": "0.1.1",
-    "itemType": 0,
-    "sourceCodeLanguage": 1,
-    "appMinVerReq": "0.1.0",
-    "isNsfw": true,
-    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/c5803ad5f87e7195a50f01a1afa79a57099f4089/src/en/erisscans/res/mipmap-xhdpi/ic_launcher.png",
-    "catalogMetadata": {
-      "schema": 1,
-      "regions": [
-        "kr",
-        "cn"
-      ],
-      "formats": [
-        "vertical"
-      ],
-      "pricing": "partial"
-    },
-    "sourceCodeUrl": "../packages/erisscans/0.1.1.js",
-    "nodelane": {
-      "schema": 1,
-      "repositoryId": "net.nodelane.extensions",
-      "slug": "erisscans",
-      "sha256": "4bd3467e35a69e16b4dfff5c389f430dac1eb30721703f443bff6160f208564a",
-      "size": 20088,
-      "requestHosts": [
-        "erisscans.com"
-      ],
-      "requires": [],
-      "capabilities": [
-        "popular",
-        "latest",
-        "search",
-        "details",
-        "pages"
-      ],
-      "license": "GPL-3.0-only"
-    }
-  },
-  {
-    "id": 86001029,
-    "name": "펀비 (Funbe)",
-    "baseUrl": "https://012.funbe.org",
-    "lang": "ko",
-    "version": "0.1.1",
-    "itemType": 0,
-    "sourceCodeLanguage": 1,
-    "appMinVerReq": "0.1.0",
-    "isNsfw": true,
-    "iconUrl": "https://012.funbe.org/img/favicon_fb.png",
-    "catalogMetadata": {
-      "schema": 1,
-      "regions": [
-        "kr"
-      ],
-      "formats": [
-        "vertical"
-      ],
-      "pricing": "free"
-    },
-    "sourceCodeUrl": "../packages/funbe/0.1.1.js",
-    "nodelane": {
-      "schema": 1,
-      "repositoryId": "net.nodelane.extensions",
-      "slug": "funbe",
-      "sha256": "51baefc663ae4d33e9647f3b92ea7237a37943573465234f174f64f3155c43d5",
-      "size": 10273,
-      "requestHosts": [
-        "012.funbe.org"
-      ],
-      "requires": [],
-      "capabilities": [
-        "popular",
-        "latest",
-        "search",
-        "details",
-        "pages"
+        "pages",
+        "browser.manga-preview.v1"
       ],
       "license": "GPL-3.0-only"
     }

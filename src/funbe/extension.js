@@ -35,6 +35,25 @@ function decodeFrames(encoded) {
 }
 
 class Funbe extends HttpSource {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const work = u => u && /^\/[^/]+$/.test(u.pathname) && !/\.html$/i.test(u.pathname);
+    // 站点卡片保留韩文版名的方括号，来源书架按请求时转义后的路径保存。
+    const link = u => u.origin + u.pathname.replace(/[\[\]]/g, encodeURIComponent) + u.search;
+    if (p.anchor && work(p.target)) {
+      const hit = p.card('.section-item', '.section-item-title a');
+      return hit ? {...hit, link:link(p.target)} : null;
+    }
+    if (!p.canonical || link(p.canonical).split('?')[0] !== link(p.page).split('?')[0] || !p.one('#tkc-box[data-wt]')) return null;
+    if (work(p.page)) {
+      if (p.anchor && (!p.anchor.closest('#fboardlist tr[data-ep]') || !/\.html$/i.test(p.target.pathname))) return null;
+      return p.result(link(p.page), p.text(p.one('.bt_view1 .bt_title')), p.one('.bt_thumb img'), p.anchor?.getAttribute('aria-label'));
+    }
+    const owner = p.href(p.one('.toon-nav a.tkbn-list'));
+    if (p.anchor || !work(owner) || !p.one('#tkc-box[data-ep]')) return null;
+    return p.result(link(owner), p.text(p.one('.toon-title .ep-w')), null, p.text(p.one('.toon-title .ep-n')));
+  }
   async listing(page, sort) {
     checkPage(page);
     const endpoint = ORIGIN + '/skin/board/bt_webtoon/day.rows.php?bo_table=wtoon&fil=' + encodeURIComponent(sort);

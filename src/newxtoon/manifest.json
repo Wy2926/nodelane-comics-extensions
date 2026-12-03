@@ -5,7 +5,7 @@
   "baseUrl": "https://newxtoon5.com",
   "apiUrl": "",
   "lang": "ko",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.1.0",
@@ -23,10 +23,10 @@
     "creations": [],
     "pricing": "free"
   },
-  "files": ["extension.js"],
+  "files": ["browser-dom.js", "extension.js"],
   "entryClass": "SourceExtension",
   "requestHosts": ["newxtoon5.com"],
   "requires": [],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }

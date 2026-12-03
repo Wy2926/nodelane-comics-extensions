@@ -14,6 +14,24 @@ function cards(elements) {
 }
 
 class Comicaso extends HttpSource {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const book = /^\/manga\/([^/]+)\/?$/.exec(p.target.pathname);
+    const chapter = /^\/read\/([^/]+)\/(\d+)\/?$/.exec(p.target.pathname);
+    if ((!book && !chapter) || p.one('[data-detail-track]')) return null;
+    const link = '/manga/' + (book || chapter)[1];
+    if (chapter && !p.anchor) {
+      // 原站阅读历史分别保存书名和章名；只有 slug 与章节 ID 同时相符才能加入书架。
+      const meta = p.one('#reader-history-data')?.dataset;
+      if (meta?.mangaSlug !== decodeURIComponent(chapter[1]) || meta.chapterId !== chapter[2]) return null;
+      return p.result(link, meta.mangaTitle, null, meta.chapterLabel);
+    }
+    return p.series(link, {
+      title:'h1.detail-title', image:'img.detail-cover', chapters:'a.detail-chapter-row',
+      cards:['a.trending-card, a.card', 'a', 'h3'],
+    });
+  }
   async getPopular(page) {
     checkPage(page);
     if (page > 1) return {list:[], hasNextPage:false};

@@ -1,5 +1,83 @@
 [
   {
+    "slug":"asurascans","name":"Bare rotating public slug uses the stable series slug from the detail page",
+    "method":"browserPreview","args":["https://asurascans.com/comics/fixture-a1b2c3d4/chapter/0"],
+    "responses":[{"bodyFile":"asurascans-detail.html"}],"expect":{"name":"契约漫画 🌊","link":"https://asurascans.com/comics/fixture"}
+  },
+  {
+    "slug":"comix","name":"Bare card resolves its rating and name from one HTML response",
+    "method":"browserPreview","args":["https://comix.to/title/abc-sky"],
+    "responses":[{"body":"<script id='initial-data'>{\"queries\":{\"[\\\"manga\\\",\\\"detail\\\",\\\"abc\\\"]\":{\"hid\":\"abc\",\"url\":\"/title/abc-sky\",\"title\":\"Sky\",\"contentRating\":\"safe\"}}}</script>"}],
+    "expect":{"name":"Sky","link":"https://comix.to/title/abc-sky"}
+  },
+  {
+    "slug":"comicseasons","name":"A bare volume link resolves to the series' preferred first episode without paging",
+    "method":"browserPreview","args":["https://comic-seasons.com/series/9200000000000000001/first_volume"],
+    "responses":[{"bodyFile":"gigaviewer-series.json"}],"expect":{"name":"空の旅","link":"https://comic-seasons.com/series/9200000000000000001/first_episode"}
+  },
+  {
+    "slug":"shonenjumpplus","name":"A long-pressed episode card resolves its series from the episode and the series record",
+    "method":"browserPreview","args":["https://shonenjumpplus.com/episode/300"],
+    "responses":[{"bodyFile":"gigaviewer-reader.html"},{"jsonBody":{"data":{"series":{"databaseId":"9200000000000000001","title":"空の旅","firstEpisode":{"permalink":"/episode/300"},"firstVolume":null}}}}],
+    "expect":{"name":"空の旅","link":"https://shonenjumpplus.com/series/9200000000000000001/first_episode"}
+  },
+  {
+    "slug":"hipmh","name":"A title alias requires just the manga record, not a catalog page",
+    "method":"browserPreview","args":["https://m.hipmh.com/zh/works/bTo0Mg-star"],
+    "responses":[{"jsonBody":{"code":200,"data":{"id":42,"title":"星海"}}}],"expect":{"name":"星海","link":"https://m.hipmh.com/works/bTo0Mg"}
+  },
+  {
+    "slug":"omegascans","name":"A bare card retains the numeric shelf identity without loading chapters",
+    "method":"browserPreview","args":["https://omegascans.org/series/paper-moon"],
+    "responses":[{"bodyFile":"omegascans-detail.json"}],"expect":{"name":"Paper Moon","link":"https://omegascans.org/series/paper-moon#42"}
+  },
+  {
+    "slug":"omegascans","name":"A bare chapter cannot claim another series by using its numeric ID",
+    "method":"browserPreview","args":["https://omegascans.org/series/paper-moon/chapter-1-5#103"],
+    "responses":[{"jsonBody":{"chapter":{"id":103,"chapter_slug":"chapter-1-5","series_id":42,"series":{"id":43,"series_slug":"paper-moon","title":"Other"}}}}],
+    "expectError":"章节摘要归属不符"
+  },
+  {
+    "slug":"pixiv","name":"A long-pressed artwork uses the series named by this submission",
+    "method":"browserPreview","args":["https://www.pixiv.net/en/artworks/81"],
+    "responses":[{"jsonBody":{"error":false,"body":{"id":"81","userId":"30","title":"第一話","illustType":1,"seriesNavData":{"seriesId":"12","title":"星図"}}}}],
+    "expect":{"name":"星図","link":"https://www.pixiv.net/user/30/series/12","chapterName":"第一話"}
+  },
+  {
+    "slug":"ridibooks","name":"Bare episode links use the reader's series ID and verify the public comic header",
+    "method":"browserPreview","args":["https://ridibooks.com/books/101/view"],
+    "responses":[{"bodyFile":"ridibooks-reader.html"},{"bodyFile":"ridibooks-detail.html"}],
+    "expect":{"name":"契约漫画 🌊","link":"https://ridibooks.com/books/100"}
+  },
+  {
+    "slug":"batcave","name":"Bare work URL returns a preview without loading or parsing a catalog",
+    "method":"browserPreview","args":["https://batcave.biz/42-sky-/-sea.html"],
+    "responses":[{"body":"<html><head><link rel='canonical' href='/42-sky-/-sea.html'></head><body><header class='page__header'><h1>Sky &amp; Sea</h1></header><div class='page__poster'><img src='/cover.webp'></div></body></html>"}],
+    "expect":{"name":"Sky & Sea","link":"https://batcave.biz/42-sky-/-sea.html","imageUrl":"https://batcave.biz/cover.webp"}
+  },
+  {
+    "slug":"batcave","name":"Reader URL and detail use the same work identity",
+    "method":"browserPreview","args":["https://batcave.biz/reader/42/71?edition=one"],
+    "responses":[{"bodyFile":"batcave-reader.html"}],
+    "expect":{"name":"Sky & Sea","link":"https://batcave.biz/42-sky-/-sea.html","chapterName":"Annual"}
+  },
+  {
+    "slug":"batcave","name":"Full embedded catalog preserves special issues beyond the displayed page",
+    "method":"detail","args":["https://batcave.biz/42-sky-/-sea.html"],"responses":[{"bodyFile":"batcave-detail.html"}],
+    "expect":{"count":3,"name":"Sky & Sea","hasCover":true,"author":"Moon","status":"completed","uploadDates":["2026-04-02",null,null]}
+  },
+  {
+    "slug":"batcave","name":"Embedded reader honors page count instead of returning the trailing ad",
+    "method":"pages","args":["https://batcave.biz/reader/42/71?edition=one"],"responses":[{"bodyFile":"batcave-reader.html"}],
+    "expect":{"count":2,"urls":["https://img.example.test/page?edition=one","https://img.example.test/page?edition=one"],"referer":"https://batcave.biz/"}
+  },
+  {
+    "slug":"mangapill","name":"URL-only preview reads a summary without requiring a chapter catalog",
+    "method":"browserPreview","args":["https://mangapill.com/manga/42/sky"],
+    "responses":[{"body":"<html><head><link rel='canonical' href='/manga/42/sky'><meta property='og:image' content='/cover'></head><body><h1>Sky &amp; Sea</h1><div class='grid'><div><label>Status</label><div>finished</div></div></div></body></html>"}],
+    "expect":{"name":"Sky & Sea","link":"https://mangapill.com/manga/42/sky","imageUrl":"https://mangapill.com/cover","status":1}
+  },
+  {
     "slug":"funbe","name":"Search uses the result container and ignores the unrelated board pager",
     "method":"search","args":["별",1],
     "responses":[{"body":"<html><body><div id='wt_list'><div id='bo_list'><div class='tcnt'>별 | 검색결과</div></div><div class='list-container'><div class='section-item'><div class='section-item-title'><a href='/별'>별</a></div></div></div></div><nav class='pg_wrap'><a href='?wpage=2'>2</a></nav></body></html>"}],
@@ -29,7 +107,7 @@
   {
     "slug":"comicaso","name":"Verified reader binds both IDs and preserves CDN query and duplicate slots",
     "method":"pages","args":["https://comicaso.co/read/sky/10"],
-    "responses":[{"body":"<html><body><div id='reader-history-data' data-chapter-id='10' data-manga-slug='sky'></div><div id='reader-images'><img src='/p.jpg?x=1&amp;y=2'><img src='/p.jpg?x=1&amp;y=2'></div></body></html>"}],
+    "responses":[{"bodyFile":"comicaso-reader.html"}],
     "expect":{"urls":["https://comicaso.co/p.jpg?x=1&y=2","https://comicaso.co/p.jpg?x=1&y=2"]}
   },
   {

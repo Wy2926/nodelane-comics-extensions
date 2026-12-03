@@ -1,5 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-only
 class SourceExtension extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context), book = /^\/comic\/([^/]+)\/?$/;
+    const targetBook = book.exec(p.target.pathname);
+    if (p.anchor && targetBook) return p.card('.comics-card', 'a.comics-card__poster', '.comics-card__title', 'amp-img, img');
+    const current = book.exec(p.page.pathname), canonical = book.exec(p.canonical?.pathname);
+    if (!current || !canonical) return null;
+    // 别名只取作品页自己声明的最新章；书架沿用插件用来打开该页的作品地址。
+    const latest = p.one('meta[name="og:novel:latest_chapter_url"],meta[property="og:novel:latest_chapter_url"]');
+    const alias = /\/comic\/chapter\/([^/]+)\//.exec(latest?.content)?.[1];
+    if (canonical[1] !== current[1] && alias !== current[1]) return null;
+    if (p.anchor) {
+      const id = p.target.searchParams.get('comic_id');
+      if (!p.anchor.closest('.comics-chapters') || p.target.pathname !== '/user/page_direct' ||
+          ![current[1], canonical[1], alias].filter(Boolean).some(value => decodeURIComponent(value) === id)) return null;
+    }
+    return p.result(p.page.pathname + p.page.search, p.text(p.one('h1.comics-detail__title')),
+      p.one('meta[name="og:image"],meta[property="og:image"]'), p.text(p.anchor));
+  }
   constructor() {super();this.client=new Client({timeout:25,connectTimeout:10});}
   get supportsLatest() {return true;}
   getHeaders() {return {Referer:BZ_ORIGIN+'/',Accept:'text/html'};}

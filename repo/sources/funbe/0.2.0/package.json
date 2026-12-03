@@ -1,0 +1,43 @@
+{
+  "id": 86001029,
+  "name": "펀비 (Funbe)",
+  "baseUrl": "https://012.funbe.org",
+  "lang": "ko",
+  "version": "0.2.0",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "isNsfw": true,
+  "iconUrl": "https://012.funbe.org/img/favicon_fb.png",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "kr"
+    ],
+    "formats": [
+      "vertical"
+    ],
+    "pricing": "free"
+  },
+  "sourceCodeUrl": "packages/funbe/0.2.0.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "funbe",
+    "sha256": "4775c036719a166683b9e24d972b6f89f2153c436896f8665964993cddc3d726",
+    "size": 14695,
+    "requestHosts": [
+      "012.funbe.org"
+    ],
+    "requires": [],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages",
+      "browser.manga-preview.v1"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

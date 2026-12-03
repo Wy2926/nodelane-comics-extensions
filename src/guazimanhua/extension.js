@@ -9,6 +9,32 @@ const GZ_FILTERS = [
     ['sort', '排序', [['默认', ''], ['今日热门', 'daily'], ['人气', 'hits'], ['更新', 'update'], ['评分', 'score']]],
 ];
 class SourceExtension extends MProvider {
+    browserMangaPreview(context) {
+        /* inline browser-dom.js */
+        const p = browserDom(context);
+        const id = u => u && /^[1-9]\d*$/.test(u.searchParams.get('id')) ? u.searchParams.get('id') : null;
+        if (!id(p.target) || !['/comic.php','/chapter.php'].includes(p.target.pathname)) return null;
+        if (p.anchor && p.target.pathname === '/comic.php') {
+            const hit = p.card('article.card', 'h3 a');
+            return hit && {...hit, link:p.target.origin + '/comic.php?id=' + id(p.target)};
+        }
+        if (p.canonical?.pathname !== p.page.pathname || id(p.canonical) !== id(p.page)) return null;
+        const graph = [...p.doc.querySelectorAll('script[type="application/ld+json"]')].flatMap(el => {
+            const data = JSON.parse(el.textContent);
+            return Array.isArray(data) ? data : data['@graph'] || [data];
+        });
+        if (p.page.pathname === '/comic.php') {
+            if (p.anchor && !p.anchor.closest('.all-chapter-grid')) return null;
+            const story = graph.find(item => item['@type'] === 'ComicStory' && p.local(item.url)?.href === p.canonical.href);
+            return story ? p.result(p.canonical.href, story.name, null, p.text(p.anchor)) : null;
+        }
+        if (p.anchor) return null;
+        const article = graph.find(item => item['@type'] === 'Article' && p.local(item.url)?.href === p.canonical.href);
+        const owner = article?.isPartOf, link = p.local(owner?.url);
+        if (owner?.['@type'] !== 'ComicStory' || link?.pathname !== '/comic.php' || !id(link)) return null;
+        const back = [...p.doc.querySelectorAll('a[href*="comic.php"]')].find(a => p.href(a)?.href === link.href);
+        return p.result(link.href, owner.name || p.text(back), null, article.name);
+    }
     constructor() { super(); this.client = new Client({timeout: 25, connectTimeout: 10}); }
     get supportsLatest() { return true; }
     getHeaders() { return {Referer: GZ_ORIGIN + '/'}; }

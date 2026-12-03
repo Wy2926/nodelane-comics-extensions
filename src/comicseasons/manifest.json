@@ -4,7 +4,7 @@
   "name": "Seasons",
   "baseUrl": "https://comic-seasons.com",
   "lang": "ja",
-  "version": "0.1.2",
+  "version": "0.2.1",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.2.0",
@@ -14,10 +14,10 @@
   "notes": "文藝春秋的免费日语页漫，含小说改编作品。",
   "catalogMetadata": {"schema":1,"regions":["jp"],"formats":["page"],"creations":["adaptation"],"pricing":"free"},
   "license": "GPL-3.0-only",
-  "files": ["gigaviewer-license.js", "gigaviewer.js", "extension.js"],
+  "files": ["gigaviewer-license.js", "browser-dom.js", "gigaviewer.js", "extension.js"],
   "entryClass": "GigaViewer",
   "requestHosts": ["comic-seasons.com"],
   "requires": ["image.tile-transpose.v1"],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }

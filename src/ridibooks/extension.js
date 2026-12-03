@@ -12,6 +12,47 @@ const RD_SEARCH_QUERY = `query($id: UUID!, $context: SearchBookListWithTabCellCo
     } } } } }
 }`;
 class SourceExtension extends MProvider {
+    browserMangaPreview({document:doc, url, anchor}) {
+        const m = /^https:\/\/ridibooks\.com\/books\/([1-9]\d*)(\/view)?\/?(?:[?#].*)?$/.exec(url);
+        if (!m) return null;
+        const json = selector => {
+            const el = doc.querySelector ? doc.querySelector(selector) : doc.selectFirst(selector);
+            const raw = el?.textContent ?? el?.text;
+            return raw ? JSON.parse(raw) : null;
+        };
+        const book = json('#__NEXT_DATA__'), section = book?.props?.pageProps?.sectionProps;
+        const cells = section?.gridQuery?.riGrid?.grid?.cells || [];
+        const header = cells.find(c => c.type === 'BookDetailHomeHeader')?.cell__BookDetailHomeHeader;
+        const info = header?.information;
+        if (info) {
+            // /books/ 同时收录小说；只有站点明确标注漫画或条漫的作品才能加入此来源。
+            if (info.isAdultOnly || !info.category?.some(c => [1500,1600].includes(Number(c.parentCategory?.id))) ||
+                book.query?.bookId !== info.bookId || section.bookId !== info.bookId) return null;
+            const owner = info.series?.id || info.bookId;
+            const list = cells.find(c => c.type === 'BookDetailHomeEpisodeBookList')?.cell__BookDetailHomeEpisodeBookList;
+            const chapter = m[2] && anchor && list?.seriesId === owner && list.books?.find(row => row.bookId === m[1]);
+            if (m[2] ? !chapter : m[1] !== info.bookId) return null;
+            return {link:'https://ridibooks.com/books/' + owner, name:info.title.title,
+                imageUrl:header.thumbnail?.cover?.large, chapterName:chapter?.title};
+        }
+        const row = json('#app_init')?.detail?.book;
+        if (!m[2] || row?.b_id !== m[1] || row.is_adult_only || !row.content_type?.is_comic) return null;
+        const name = row.series_id ? row.series_title : row.title;
+        return name?.trim() ? {link:'https://ridibooks.com/books/' + (row.series_id || row.b_id), name:name.trim()} : null;
+    }
+    async resolveBrowserManga(url) {
+        const m = /^https:\/\/ridibooks\.com\/books\/([1-9]\d*)(\/view)?\/?(?:[?#].*)?$/.exec(url);
+        if (!m) return null;
+        let owner = m[1];
+        if (m[2]) {
+            const doc = new Document(await this.read(rdBookUrl(owner) + '/view'));
+            const row = rdJson(doc.selectFirst('#app_init').text).detail?.book;
+            if (row?.b_id !== owner || row.is_adult_only || !row.content_type?.is_comic) return null;
+            owner = row.series_id || owner;
+        }
+        const link = rdBookUrl(owner);
+        return this.browserMangaPreview({document:new Document(await this.read(link)), url:link});
+    }
     constructor() { super(); this.client = new Client({timeout: 25, connectTimeout: 10}); }
     get supportsLatest() { return true; }
     getHeaders() { return {Referer: RD_ORIGIN + '/'}; }

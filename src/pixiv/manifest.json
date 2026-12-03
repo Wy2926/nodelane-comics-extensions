@@ -5,7 +5,7 @@
   "baseUrl": "https://www.pixiv.net",
   "apiUrl": "",
   "lang": "all",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.1.0",
@@ -17,10 +17,10 @@
   "notes": "漫画日榜、最新、标签搜索或粘贴投稿／系列网址。登录请使用 App 浏览器；可见性以 Pixiv 返回的结果为准。",
   "license": "GPL-3.0-only",
   "catalogMetadata": {"schema": 1, "formats": ["page"], "creations": ["fan"], "pricing": "free"},
-  "files": ["extension.js"],
+  "files": ["browser-dom.js", "extension.js"],
   "entryClass": "Pixiv",
   "requestHosts": ["www.pixiv.net"],
   "requires": [],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }

@@ -25,6 +25,31 @@ function runComixPage(request, createProtocol, createProtocolSource, createClien
 }
 
 class ComixExtension extends MProvider {
+    constructor() { super(); this.client = new Client({timeout:25}); }
+    browserMangaPreview({document:doc, url, anchor}) {
+        const origin = 'https://comix.to';
+        const m = /^https:\/\/comix\.to(\/title\/([a-z0-9]+)-[a-z0-9-]+)(?:\/(\d+)-chapter-(\d+(?:\.\d+)?))?(?:[?#].*)?$/.exec(url);
+        const node = doc.querySelector ? doc.querySelector('script#initial-data') : doc.selectFirst('script#initial-data');
+        const raw = node?.textContent ?? node?.text;
+        if (!m || !raw) return null;
+        const data = JSON.parse(raw), row = data.queries?.[JSON.stringify(['manga', 'detail', m[2]])];
+        if (row?.hid !== m[2] || ![m[1], origin + m[1]].includes(row.url) || !row.title?.trim() ||
+            !['safe', 'suggestive'].includes(row.contentRating)) return null;
+        if (m[3] && !anchor && (data.read?.mangaHid !== row.hid || String(data.read.chapterId) !== m[3])) return null;
+        const cover = row.poster?.medium || row.poster?.large;
+        return {link:origin + m[1], name:row.title.trim(), chapterName:m[4] && 'Chapter ' + m[4],
+            imageUrl:cover?.startsWith('//') ? 'https:' + cover : cover?.startsWith('/') ? origin + cover : cover};
+    }
+    async resolveBrowserManga(url) {
+        let book;
+        try { book = this.workPage(url.split(/[?#]/)[0]); } catch { return null; }
+        // 浏览列表的初始 HTML 不含作品分级；只读目标详情 HTML，不签名取目录或请求图片。
+        const {statusCode, body} = await this.client.get(book, this.getHeaders());
+        if (statusCode !== 200) throw Error('Comix 作品摘要请求失败（HTTP ' + statusCode + '）');
+        const doc = new Document(body);
+        if (!doc.selectFirst('script#initial-data').text) throw Error('Comix 未返回作品资料，请在来源页核对验证状态');
+        return this.browserMangaPreview({document:doc, url:book});
+    }
     get supportsLatest() { return true; }
     getHeaders() { return {Referer: 'https://comix.to/'}; }
     getFilterList() { return []; }

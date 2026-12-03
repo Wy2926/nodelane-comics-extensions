@@ -22,6 +22,44 @@ function nodeId(id) {
   return out;
 }
 class GigaViewer extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const work = /^\/series\/([1-9]\d*)\/first_(episode|volume)\/?$/;
+    const item = /^\/(episode|volume)\/([1-9]\d*)\/?$/;
+    const direct = work.exec(p.target.pathname), product = item.exec(p.target.pathname);
+    if (!direct && !product) return null;
+    if (p.anchor) {
+      // 指向单话的卡片由 URL 回退读取正文归属；封面可能替换，不能用缩略图地址充当系列 ID。
+      if (!direct) return null;
+      return p.result(p.target.pathname, p.text(p.one('.series-list-title', p.anchor)), p.one('.series-list-thumb img', p.anchor));
+    }
+    const raw = p.one('#episode-json')?.getAttribute('data-value');
+    if (!raw) return null;
+    const data = JSON.parse(raw).readableProduct, series = data?.series;
+    const here = item.exec(p.local(data?.permalink)?.pathname);
+    if (product && p.canonical?.pathname !== p.page.pathname) return null;
+    if (!here || here[2] !== data.id || here[1] !== data.typeName || !/^[1-9]\d*$/.test(series?.id) ||
+        p.target.hash.startsWith('#series=') && p.target.hash !== '#series=' + series.id ||
+        (direct ? direct[1] !== series.id || direct[2] !== here[1] : product[1] !== here[1] || product[2] !== here[2])) return null;
+    const result = p.result('/series/' + series.id + '/first_' + here[1], series.title, null, data.title);
+    if (result && series.thumbnailUri) result.imageUrl = new URL(series.thumbnailUri, p.page).href;
+    return result;
+  }
+  async resolveBrowserManga(url) {
+    if (!url.startsWith(this.origin + '/')) return null;
+    const path = url.slice(this.origin.length);
+    let id = /^\/series\/([1-9]\d*)\/first_(?:episode|volume)\/?(?:[?#].*)?$/.exec(path)?.[1];
+    if (!id) {
+      let loc;
+      try { loc = this.productLocation(url); } catch { return null; }
+      id = (await this.viewer(loc)).series.id;
+    }
+    // 只查询一张作品卡；同时发行卷和单话时，沿用搜索结果的首单话入口。
+    const {series} = await this.gql(`query($id:String!){series(databaseId:$id){${CARD}}}`, {id});
+    check(series?.databaseId === id, '作品摘要归属不符');
+    return this.card(series);
+  }
   constructor() {
     super();
     this.origin = this.source.baseUrl;

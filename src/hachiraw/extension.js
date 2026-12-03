@@ -1,5 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-only
 class HachirawExtension extends MProvider {
+    browserMangaPreview(context) {
+        /* inline browser-dom.js */
+        const p = browserDom(context);
+        const m = /^(\/manga\/[^/]+)(?:\/(?:chapter-\d+(?:-[a-z0-9]+)*|\d+-raw))?\/?$/.exec(p.target.pathname);
+        if (!m) return null;
+        if (!p.anchor && p.page.pathname.replace(/\/$/, '') === m[1] && !p.one('.BoxBody')) return null;
+        return p.series(m[1], {
+            title:'h1', image:'img.bottom-5', chapters:'.BoxBody .ChapterLink',
+            cards:['div.top-15[ng-repeat^="Series in vm.Directory"]', 'a.SeriesName[ng-bind-html="Series.s"]'],
+            parent:'.DesktopNav a', chapterTitle:'#ChapterModal .btn-success',
+        });
+    }
     get supportsLatest() { return true; }
     getHeaders() { return {Referer: 'https://hachiraw.net/'}; }
     getFilterList() { return []; }

@@ -5,7 +5,7 @@
   "baseUrl": "https://omegascans.org",
   "apiUrl": "https://api.omegascans.org",
   "lang": "en",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.1.0",
@@ -22,10 +22,10 @@
     "creations": ["fan"],
     "pricing": "partial"
   },
-  "files": ["extension.js"],
+  "files": ["browser-dom.js", "flight-data.js", "extension.js"],
   "entryClass": "SourceExtension",
   "requestHosts": ["omegascans.org", "api.omegascans.org"],
   "requires": [],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }

@@ -1,0 +1,51 @@
+{
+  "id": 86001011,
+  "name": "Hachiraw",
+  "baseUrl": "https://hachiraw.net",
+  "apiUrl": "",
+  "lang": "ja",
+  "version": "0.2.0",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "isNsfw": true,
+  "hasCloudflare": true,
+  "isFullData": false,
+  "typeSource": "single",
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b0353107338f4d7eb110a70f0c5ff83f83f75fba/src/ja/hachiraw/res/mipmap-xhdpi/ic_launcher.png",
+  "notes": "NodeLane JS 来源；复用 App WebView 处理网站验证。需要人工验证时在 App 浏览器完成后重试。",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "jp"
+    ],
+    "formats": [
+      "page"
+    ],
+    "creations": [
+      "original"
+    ],
+    "pricing": "free"
+  },
+  "sourceCodeUrl": "packages/hachiraw/0.2.0.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "hachiraw",
+    "sha256": "d8e1a681e3ab1e7d13cfdb027fd902abd26f3250c33d18827f14345cd8615f29",
+    "size": 18186,
+    "requestHosts": [
+      "hachiraw.net"
+    ],
+    "requires": [],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages",
+      "browser.manga-preview.v1"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

@@ -56,6 +56,22 @@ void main() {
     return output;
   }
 
+  test('visible previews survive QuickJS extraction into a separate document', () async {
+    final methods = <String, String>{};
+    for (final entry in catalog) {
+      if (!(entry['nodelane']['capabilities'] as List).contains('browser.manga-preview.v1')) continue;
+      final slug = entry['nodelane']['slug'] as String;
+      methods[slug] = create(slug).browserMangaScript;
+    }
+    final fixtures = Platform.environment['NODELANE_PLUGIN_FIXTURES']!;
+    final process = await Process.start('node', ['$fixtures/../browser-preview.test.mjs', '--quickjs']);
+    final output = utf8.decoder.bind(process.stdout).join();
+    final errors = utf8.decoder.bind(process.stderr).join();
+    process.stdin.add(utf8.encode(jsonEncode(methods)));
+    await process.stdin.close();
+    expect(await process.exitCode, 0, reason: '${await output}\n${await errors}');
+  });
+
   test('real QuickJS serializes the complete page program through the existing host bridge', () async {
     final service = create();
     var calls = 0;

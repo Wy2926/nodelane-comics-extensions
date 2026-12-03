@@ -84,6 +84,27 @@ function wmReader(doc, loc) {
     return {owner, chapters:catalogs[0]};
 }
 class SourceExtension extends MProvider {
+    browserMangaPreview(context) {
+        /* inline browser-dom.js */
+        const p = browserDom(context);
+        const book = /^\/m\/[A-Za-z0-9]+$/, chapter = /^\/c\/[A-Za-z0-9]+$/;
+        if (book.test(p.target.pathname) && p.anchor) return p.card('.thumb-item-flow, .popular-thumb-item', '.series-title a');
+        if (book.test(p.page.pathname) && p.canonical?.pathname === p.page.pathname) {
+            if (p.anchor && (!chapter.test(p.target.pathname) || !p.anchor.closest('.list-chapters'))) return null;
+            const header = p.one('.manga-info h3');
+            let name = p.text(header);
+            if (!name && header?.dataset.enc) {
+                // 原站有些标题要等脚本解码；这里仅读取其 UTF-8 文本。
+                name = new TextDecoder('utf-8', {fatal:true}).decode(Uint8Array.from(atob(header.dataset.enc), c => c.charCodeAt(0)));
+            }
+            return p.result(p.page.origin + p.page.pathname + p.page.search, name, p.one('img.thumbnail'), p.anchor?.title);
+        }
+        if (p.anchor || !chapter.test(p.target.pathname)) return null;
+        const crumbs = [...p.doc.querySelectorAll('.breadcrumb a[href]')];
+        if (!crumbs.some(a => p.href(a)?.pathname === p.target.pathname && p.href(a).search === p.target.search)) return null;
+        const owner = crumbs.find(a => book.test(p.href(a)?.pathname));
+        return p.result(p.href(owner)?.href, p.text(owner), null, p.text(p.one('.chapter_select option[selected]')));
+    }
     constructor() { super(); this.client = new Client({timeout:25, connectTimeout:10}); }
     get supportsLatest() { return true; }
     getHeaders() { return {Referer:WM_ORIGIN + '/'}; }

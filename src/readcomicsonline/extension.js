@@ -1,5 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
 class SourceExtension extends MProvider {
+    browserMangaPreview(context) {
+        /* inline browser-dom.js */
+        const p = browserDom(context);
+        const m = /^(\/comic\/[^/]+)(?:\/[^/]+(?:\/\d+)?)?\/?$/.exec(p.target.pathname);
+        return m ? p.series(m[1], {
+            title:'main h1.text-2xl', image:'main img.rounded-xl', chapters:'section .border-ink-600',
+            cards:['a.group', 'a.group', 'p'], parent:'nav[aria-label="Breadcrumb"] a',
+            chapterTitle:'select:not(#page-list) option[selected]',
+        }) : null;
+    }
     constructor() { super(); this.client = new Client({timeout: 25, connectTimeout: 10}); }
     get supportsLatest() { return true; }
     getHeaders() { return {Referer: RCO_ORIGIN + '/'}; }

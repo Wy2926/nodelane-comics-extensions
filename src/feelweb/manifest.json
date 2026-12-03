@@ -4,7 +4,7 @@
   "name": "FEEL web",
   "baseUrl": "https://feelweb.jp",
   "lang": "ja",
-  "version": "0.1.1",
+  "version": "0.2.1",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.2.0",
@@ -14,10 +14,10 @@
   "notes": "日语免费页漫，含 FEEL YOUNG 等刊物；已结束公开的章节仍受源站限制。",
   "catalogMetadata": {"schema":1,"regions":["jp"],"formats":["page"],"pricing":"free"},
   "license": "GPL-3.0-only",
-  "files": ["gigaviewer-license.js", "gigaviewer.js", "extension.js"],
+  "files": ["gigaviewer-license.js", "browser-dom.js", "gigaviewer.js", "extension.js"],
   "entryClass": "GigaViewer",
   "requestHosts": ["feelweb.jp"],
   "requires": ["image.tile-transpose.v1"],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }

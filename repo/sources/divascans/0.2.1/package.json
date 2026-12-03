@@ -1,0 +1,43 @@
+{
+  "id": 86001032,
+  "name": "Diva Scans",
+  "baseUrl": "https://divascans.org",
+  "lang": "en",
+  "version": "0.2.1",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "isNsfw": true,
+  "iconUrl": "https://divascans.org/favicon.ico",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "kr"
+    ],
+    "formats": [
+      "vertical"
+    ],
+    "pricing": "partial"
+  },
+  "sourceCodeUrl": "packages/divascans/0.2.1.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "divascans",
+    "sha256": "a82df19fcbf20172736c46111cf7af0c5cc4a547736104d791b376ae4146dde2",
+    "size": 26484,
+    "requestHosts": [
+      "divascans.org"
+    ],
+    "requires": [],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages",
+      "browser.manga-preview.v1"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

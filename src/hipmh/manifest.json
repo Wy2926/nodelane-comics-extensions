@@ -5,7 +5,7 @@
   "baseUrl": "https://m.hipmh.com",
   "apiUrl": "https://hipapi1.s3file.top",
   "lang": "zh",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.1.0",
@@ -15,10 +15,10 @@
   "notes": "人氣榜、最近更新與分頁搜尋；無關鍵字時可篩選。正文使用網站閱讀器的圖片清單。",
   "catalogMetadata": {"schema":1,"regions":["cn","kr","jp"],"formats":["vertical"],"pricing":"free"},
   "license": "GPL-3.0-only",
-  "files": ["reader.js", "extension.js"],
+  "files": ["reader.js", "browser-dom.js", "extension.js"],
   "entryClass": "Hipmh",
   "requestHosts": ["m.hipmh.com", "hipapi1.s3file.top", "reader.hipmh.top"],
   "requires": [],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }

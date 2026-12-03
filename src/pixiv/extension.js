@@ -24,6 +24,63 @@ function caption(html) {
 }
 
 class Pixiv extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context), path = p.target.pathname.replace(/^\/en\//, '/');
+    const seriesPath = /^\/(?:en\/)?user\/([1-9]\d*)\/series\/([1-9]\d*)\/?$/;
+    const group = seriesPath.exec(path);
+    if (group) {
+      const link = '/user/' + group[1] + '/series/' + group[2];
+      if (p.anchor) return p.result(link, p.text(p.one('h2,h3', p.anchor)), p.one('img', p.anchor));
+      const raw = p.one('#__NEXT_DATA__')?.textContent;
+      const next = raw && JSON.parse(raw);
+      if (String(next?.query?.user_id) !== group[1] || String(next?.query?.series_id) !== group[2]) return null;
+      // 系列页的书名是可见文本，不是 h1；用同页元数据核对，排除简介、作者和推荐标题。
+      const meta = next.props?.pageProps?.meta?.title || '';
+      for (const el of p.doc.querySelectorAll('main h1, main section div:first-child:not(:has(*))')) {
+        const name = p.text(el);
+        if (name && meta.includes(name) && p.one('a[href*="/artworks/"]', el.parentElement)) return p.result(link, name);
+      }
+      return null;
+    }
+    const work = /^\/artworks\/([1-9]\d*)\/?$/.exec(path);
+    if (!work) return null;
+    const raw = p.one('meta#meta-preload-data')?.content;
+    const row = raw && JSON.parse(raw).illust?.[work[1]];
+    if (row) {
+      if (String(row.id) !== work[1] || ![0,1].includes(row.illustType) || row.isMasked ||
+          row.locationMask || row.isLoginOnly && !row.urls?.original) return null;
+      const nav = row.seriesNavData;
+      return nav ? p.result('/user/' + row.userId + '/series/' + nav.seriesId, nav.title, null, row.title) :
+        p.result('/artworks/' + work[1], row.title);
+    }
+    // 新版投稿页在渲染后才出现图注。系列导航的“书名 #序号”与旁边的通用链接指向同一地址。
+    if (p.anchor || p.canonical?.pathname.replace(/^\/en\//, '/') !== path ||
+        !p.one('main figure img') || p.one('main figure canvas, main figure video')) return null;
+    const name = p.text(p.one('main figcaption h1'));
+    if (!name) return null;
+    const links = [...p.doc.querySelectorAll('main figcaption a[href*="/series/"]')];
+    for (const a of links) {
+      const owner = seriesPath.exec(p.href(a)?.pathname);
+      const label = /^(.+?)\s+#\d+$/.exec(p.text(a));
+      if (owner && label) return p.result('/user/' + owner[1] + '/series/' + owner[2], label[1], null, name);
+    }
+    return links.length ? null : p.result('/artworks/' + work[1], name);
+  }
+  async resolveBrowserManga(url) {
+    const m = /^https:\/\/www\.pixiv\.net\/(?:en\/)?(?:artworks\/([1-9]\d*)|user\/([1-9]\d*)\/series\/([1-9]\d*))\/?(?:[?#].*)?$/.exec(url);
+    if (!m) return null;
+    const [,workId,owner,sid] = m;
+    if (workId) {
+      const row = await this.work(workId);
+      if (!row.seriesNavData) return {link:artwork(row.id), name:title(row.title), imageUrl:row.urls?.small, author:row.userName};
+      return {link:series(row.userId, row.seriesNavData.seriesId), name:title(row.seriesNavData.title), chapterName:row.title};
+    }
+    // 只需系列首页的作品资料，不为一张长按卡片翻完整个目录。
+    const body = await this.read('/ajax/series/' + sid + '?p=1'), info = body.illustSeries?.find(s => s.id === sid);
+    check(info?.userId === owner && String(body.page?.seriesId) === sid, '系列摘要归属不符');
+    return {link:series(owner, sid), name:title(info.title), imageUrl:info.url || undefined};
+  }
   constructor() { super(); this.client = new Client({timeout:25}); }
   get supportsLatest() { return true; }
   getHeaders() { return {Referer:origin + '/'}; }

@@ -5,7 +5,7 @@
   "baseUrl": "https://asurascans.com",
   "apiUrl": "https://api.asurascans.com/api",
   "lang": "en",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.1.0",
@@ -31,6 +31,7 @@
     "pricing": "partial"
   },
   "files": [
+    "browser-dom.js",
     "filters.js",
     "parser.js",
     "extension.js"
@@ -46,7 +47,8 @@
     "latest",
     "search",
     "details",
-    "pages"
+    "pages",
+    "browser.manga-preview.v1"
   ],
   "enabled": true
 }

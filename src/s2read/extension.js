@@ -50,6 +50,16 @@ function s2Date(value, now) {
     return '';
 }
 class SourceExtension extends MProvider {
+    browserMangaPreview(context) {
+        /* inline browser-dom.js */
+        const p = browserDom(context);
+        const m = /^\/manga\/([a-z0-9][a-z0-9-]*)(?:\/[a-z0-9][a-z0-9._-]*)?\/?$/.exec(p.target.pathname);
+        return m ? p.series('/manga/' + m[1] + '/', {
+            title:'.post-title h1', image:'.summary_image img', chapters:'.wp-manga-chapter',
+            cards:['.page-item-detail, .c-tabs-item__content, .slider__content_item', '.post-title a'],
+            parent:'.breadcrumb a[href]', chapterTitle:'.single-chapter-select option:checked',
+        }) : null;
+    }
     constructor() { super(); this.client = new Client({timeout: 25, connectTimeout: 10}); }
     get supportsLatest() { return true; }
     getHeaders() { return {Referer: S2_ORIGIN + '/'}; }

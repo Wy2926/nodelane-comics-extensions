@@ -1,0 +1,47 @@
+{
+  "id": 86001025,
+  "name": "FEEL web",
+  "baseUrl": "https://feelweb.jp",
+  "lang": "ja",
+  "version": "0.2.0",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.2.0",
+  "typeSource": "single",
+  "isNsfw": false,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b0353107338f4d7eb110a70f0c5ff83f83f75fba/src/ja/feelweb/res/mipmap-xhdpi/ic_launcher.png",
+  "notes": "日语免费页漫，含 FEEL YOUNG 等刊物；已结束公开的章节仍受源站限制。",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "jp"
+    ],
+    "formats": [
+      "page"
+    ],
+    "pricing": "free"
+  },
+  "sourceCodeUrl": "packages/feelweb/0.2.0.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "feelweb",
+    "sha256": "aa6e81dbf26028c4b805e9a71d8c9bb020d81a26b943c8fb4deabcd7c02d7fdb",
+    "size": 29216,
+    "requestHosts": [
+      "feelweb.jp"
+    ],
+    "requires": [
+      "image.tile-transpose.v1"
+    ],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages",
+      "browser.manga-preview.v1"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

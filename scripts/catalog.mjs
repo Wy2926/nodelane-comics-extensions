@@ -9,8 +9,9 @@ export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 export const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const slugPattern = /^[a-z][a-z0-9-]{1,39}$/;
-const capabilities = new Set(['popular', 'latest', 'search', 'details', 'pages']);
-const hostCapabilities = new Set(['image.tile-shuffle.v1', 'image.tile-transpose.v1', 'image.strip-reverse.v1', 'crypto.md5.v1', 'crypto.aes-ecb.v1']);
+const browserPreview = 'browser.manga-preview.v1';
+const capabilities = new Set(['popular', 'latest', 'search', 'details', 'pages', browserPreview]);
+const hostCapabilities = new Set(['image.tile-shuffle.v1', 'image.tile-transpose.v1', 'image.strip-reverse.v1', 'crypto.md5.v1', 'crypto.aes-ecb.v1', browserPreview]);
 const catalogValues = {
   regions: ['jp', 'kr', 'cn', 'hk_tw', 'western', 'other'],
   formats: ['page', 'vertical', 'strip'],
@@ -68,9 +69,22 @@ export function validateManifest(m, slug, repo) {
   check(Array.isArray(m.requestHosts) && m.requestHosts.includes(url.hostname) &&
     m.requestHosts.every(h => /^[a-z0-9]+([.-][a-z0-9]+)*\.[a-z]{2,}$/.test(h)), '必须明确声明精确请求主机');
   check(Array.isArray(m.capabilities) && m.capabilities.length > 0 && m.capabilities.every(c => capabilities.has(c)), '能力声明无效');
+  check(!m.capabilities.includes(browserPreview) || m.sourceCodeLanguage === 1, '网页摘要入口仅适用于 JS 来源');
   check(Array.isArray(m.requires) && m.requires.every(c => hostCapabilities.has(c)), '未知主机能力');
   check(m.isNsfw === undefined || typeof m.isNsfw === 'boolean', '成人标记必须为布尔值');
   validateCatalogMetadata(m.catalogMetadata);
+}
+function joinScripts(files, parts) {
+  if (!files.includes('browser-dom.js')) return parts.join('\n');
+  // 宿主只取方法源码。构建时内联 DOM 工具，使可见页不需要 QuickJS 闭包或动态下载。
+  const helpers = ['browser-dom.js', 'flight-data.js'].filter(name => files.includes(name));
+  let code = parts.filter((_, index) => !helpers.includes(files[index])).join('\n');
+  for (const name of helpers) {
+    const marker = '/* inline ' + name + ' */';
+    if (!code.includes(marker)) throw Error('浏览器摘要缺少内联入口：' + name);
+    code = code.replaceAll(marker, () => parts[files.indexOf(name)].toString().trim());
+  }
+  return code;
 }
 export async function build({directory = root, out = path.join(directory, '.build'), includeDisabled = false} = {}) {
   const repo = await json(path.join(directory, 'repository.json'));
@@ -95,7 +109,7 @@ export async function build({directory = root, out = path.join(directory, '.buil
     }));
     const bytes = native ? files[0] : Buffer.from(
       `// SPDX-License-Identifier: ${m.license}\n// NodeLane ${slug}; corresponding source: sources/${slug}/${m.version}/\n` +
-      'const DefaultExtension = (() => {\n' + files.join('\n') + `\nreturn ${m.entryClass};\n})();\n`);
+      'const DefaultExtension = (() => {\n' + joinScripts(m.files, files) + `\nreturn ${m.entryClass};\n})();\n`);
     check(bytes.length <= 1024 * 1024, '插件超出 1 MiB');
     if (native) check(bytes.length === m.upstream.size && digest(bytes) === m.upstream.sha256, 'APK 与固定上游摘要不符');
     else new vm.Script(bytes.toString());
@@ -174,9 +188,11 @@ async function publishLocked(built, {directory = root, channel = 'testing', only
     await archiveMetadata(path.join(sources, 'package.json'), entry);
     await archiveMetadata(path.join(sources, 'manifest.json'), manifest);
     for (const file of manifest.files) await immutable(path.join(sources, file), sourceFiles[file]);
+    // 新格式的源码归档自带同一组装函数；已发布版本的重建脚本按原字节保留。
+    const join = manifest.files.includes('browser-dom.js') ? `(${joinScripts})(m.files,parts)` : "parts.join('\\n')";
     const rebuild = manifest.sourceCodeLanguage === 2
       ? `// Restore the unmodified upstream binary; this does not recompile upstream.\nimport {copyFile} from 'node:fs/promises';\nawait copyFile(new URL(${JSON.stringify(manifest.files[0])},import.meta.url),new URL('plugin.apk',import.meta.url));\n`
-      : `import {readFile,writeFile} from 'node:fs/promises';\nconst m=JSON.parse(await readFile(new URL('manifest.json',import.meta.url),'utf8'));\nconst parts=await Promise.all(m.files.map(f=>readFile(new URL(f,import.meta.url),'utf8')));\nconst code=${JSON.stringify(bytes.toString().split('const DefaultExtension = (() => {\n')[0])}+'const DefaultExtension = (() => {\\n'+parts.join('\\n')+'\\nreturn '+m.entryClass+';\\n})();\\n';\nawait writeFile(new URL('plugin.js',import.meta.url),code);\n`;
+      : `import {readFile,writeFile} from 'node:fs/promises';\nconst m=JSON.parse(await readFile(new URL('manifest.json',import.meta.url),'utf8'));\nconst parts=await Promise.all(m.files.map(f=>readFile(new URL(f,import.meta.url),'utf8')));\nconst code=${JSON.stringify(bytes.toString().split('const DefaultExtension = (() => {\n')[0])}+'const DefaultExtension = (() => {\\n'+${join}+'\\nreturn '+m.entryClass+';\\n})();\\n';\nawait writeFile(new URL('plugin.js',import.meta.url),code);\n`;
     await immutable(path.join(sources, 'rebuild.mjs'), rebuild);
     await immutable(path.join(sources, 'LICENSE'), licenseBytes);
     // Shared notices can gain new sources without changing an old plugin.

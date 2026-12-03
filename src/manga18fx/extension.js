@@ -1,5 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 class SourceExtension extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    const p = browserDom(context);
+    const m = /^(\/manga\/[^/]+)(?:\/[^/]+)?\/?$/.exec(p.target.pathname);
+    return m ? p.series(m[1], {
+      title:'.post-title h1', image:'.summary_image img', chapters:'.row-content-chapter li',
+      cards:['.page-item, .hot-item', 'h3 a, a[title]', 'h3'], parent:'.read-manga .breadcrumb a', chapterTitle:'.navi-change-chapter option[selected]',
+    }) : null;
+  }
   constructor() { super(); this.client = new Client({timeout:25, connectTimeout:10}); }
   get supportsLatest() { return true; }
   getHeaders() { return {Referer:M18_ORIGIN + '/'}; }

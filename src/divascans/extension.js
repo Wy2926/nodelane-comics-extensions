@@ -12,35 +12,30 @@ function bookFrom(series) {
 }
 
 function pageData(doc, field) {
-  // React 可以把一条记录分到多个 script；只拼接文本帧并解析 JSON，不求值站点代码。
-  let stream = '';
-  for (const script of doc.select('script:not([src])')) {
-    const match = /^\s*self\.__next_f\.push\((\[[\s\S]*\])\);?\s*$/.exec(script.text);
-    if (!match) continue;
-    const chunk = JSON.parse(match[1]);
-    if (chunk[0] === 1 && typeof chunk[1] === 'string') stream += chunk[1];
-  }
-  function find(value) {
-    if (!value || typeof value !== 'object') return;
-    if (value.series && (field === 'chapters' ? Array.isArray(value.chapters) && 'currentPage' in value :
-      value.chapter && 'isUnlocked' in value)) return value;
-    for (const child of Object.values(value)) {
-      const result = find(child);
-      if (result) return result;
-    }
-  }
-  for (const line of stream.split('\n')) {
-    const match = /^[\da-f]+:([[{].*)$/i.exec(line);
-    if (!match) continue;
-    let record;
-    try { record = JSON.parse(match[1]); } catch { continue; }
-    const data = find(record);
-    if (data) return data;
-  }
+  /* inline flight-data.js */
+  const data = findFlightRecord(doc.select('script:not([src])'), value => value.series &&
+    (field === 'chapters' ? Array.isArray(value.chapters) && 'currentPage' in value : value.chapter && 'isUnlocked' in value));
+  if (data) return data;
   throw Error('页面缺少可识别的作品或阅读数据');
 }
 
 class DivaScans extends HttpSource {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    /* inline flight-data.js */
+    const p = browserDom(context);
+    const m = /^(\/series\/comic\/([^/]+))(?:\/chapter\/([^/]+))?$/.exec(p.target.pathname);
+    if (!m) return null;
+    // 首页卡片的 ref 只记录入口，书架使用列表和详情共同的作品路径。
+    if (p.anchor && !m[3]) return p.series(m[1], {cards:['a', 'a', 'h3']});
+    if (p.anchor ? p.canonical?.pathname !== m[1] : p.canonical?.pathname !== p.target.pathname) return null;
+    const data = findFlightRecord(p.doc.querySelectorAll('script:not([src])'), row =>
+      (row.series?.urlSlug || row.series?.slug) === decodeURIComponent(m[2]) &&
+      (m[3] && !p.anchor ? String(row.chapter?.number) === m[3] :
+        Array.isArray(row.chapters) && (!m[3] || row.chapters.some(ch => String(ch.number) === m[3]))));
+    if (!data || data.dmcaTakenDown && !data.hasDmcaFullAccess) return null;
+    return p.result(m[1], data.series.title, p.one('meta[property="og:image"]'), m[3] && 'Chapter ' + m[3]);
+  }
   async listing(page, sort, query = '') {
     checkPage(page);
     const url = ORIGIN + '/api/series?contentMode=comics&limit=24&page=' + page +

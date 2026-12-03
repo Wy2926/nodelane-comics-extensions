@@ -1,0 +1,47 @@
+{
+  "id": 86001023,
+  "name": "少年ジャンプ＋",
+  "baseUrl": "https://shonenjumpplus.com",
+  "lang": "ja",
+  "version": "0.2.0",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.2.0",
+  "typeSource": "single",
+  "isNsfw": false,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b0353107338f4d7eb110a70f0c5ff83f83f75fba/src/ja/shonenjumpplus/res/mipmap-xhdpi/ic_launcher.png",
+  "notes": "集英社日语连载；可读公开话，付费话与单行本按源站权限开放。",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "jp"
+    ],
+    "formats": [
+      "page"
+    ],
+    "pricing": "partial"
+  },
+  "sourceCodeUrl": "packages/shonenjumpplus/0.2.0.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "shonenjumpplus",
+    "sha256": "0f06080b6a6eba3fd0a391f21ee40cdafa501db793342b6304b98d22a4f814ba",
+    "size": 30102,
+    "requestHosts": [
+      "shonenjumpplus.com"
+    ],
+    "requires": [
+      "image.tile-transpose.v1"
+    ],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages",
+      "browser.manga-preview.v1"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

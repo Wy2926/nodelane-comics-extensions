@@ -64,6 +64,46 @@ function osDescription(b) {
 }
 
 class SourceExtension extends MProvider {
+  browserMangaPreview(context) {
+    /* inline browser-dom.js */
+    /* inline flight-data.js */
+    const p = browserDom(context);
+    const m = /^\/series\/([^/]+)(?:\/([^/]+))?\/?$/.exec(p.target.pathname);
+    if (!m || !p.anchor && p.canonical?.pathname !== p.page.pathname) return null;
+    const slug = decodeURIComponent(m[1]), chapter = m[2] && decodeURIComponent(m[2]);
+    const isBook = v => v?.series_slug === slug && !v.chapter_slug && Number.isSafeInteger(v.id) && v.id > 0 && typeof v.title === 'string';
+    // 阅读页同时含本章、上一章和推荐作品；只用本章内嵌的父作品 ID，不能把章节 ID 写进书架。
+    const reader = chapter && !p.anchor;
+    const record = findFlightRecord(p.doc.querySelectorAll('script:not([src])'), v => reader ?
+      v.chapter_slug === chapter && isBook(v.series) && v.series.id === v.series_id : isBook(v));
+    if (!record) return null;
+    const row = reader ? record.series : record;
+    if ((reader || !chapter) && /^#\d+$/.test(p.target.hash) && p.target.hash !== '#' + record.id) return null;
+    const result = p.result('/series/' + m[1] + (chapter ? '' : p.target.search) + '#' + row.id, row.title, null,
+      chapter && (reader ? record.chapter_name : p.text(p.anchor)));
+    if (result && row.thumbnail) {
+      const cover = new URL(row.thumbnail, 'https://api.omegascans.org/');
+      if (/^https?:$/.test(cover.protocol)) result.imageUrl = cover.href;
+    }
+    return result;
+  }
+  async resolveBrowserManga(url) {
+    let loc;
+    try { loc = osLocation(url); } catch {
+      try { loc = osLocation(url, true); } catch { return null; }
+    }
+    if (loc.part) {
+      // 裸章节链接没有当前文档可核对；只读该章返回的归属，不能从路径猜书名或将章节 ID 当作品 ID。
+      const {chapter} = await this.read('/chapter/' + loc.path);
+      if (!chapter) return null;
+      osRequire(chapter.chapter_slug === loc.part && chapter.series?.series_slug === loc.series &&
+        chapter.series.id === chapter.series_id && (!loc.id || String(chapter.id) === loc.id), 'identity', '章节摘要归属不符');
+      return osBook(chapter.series);
+    }
+    const b = await this.read('/series/' + osSegment(loc.series));
+    osRequire(b?.series_slug === loc.series && (!loc.id || String(b.id) === loc.id), 'identity', '作品摘要归属不符');
+    return osBook(b, loc.query);
+  }
   constructor() { super(); this.client = new Client({timeout:25, connectTimeout:10}); }
   get supportsLatest() { return true; }
   getHeaders() { return {Referer:OS_ORIGIN + '/'}; }

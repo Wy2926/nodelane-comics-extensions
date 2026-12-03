@@ -1,0 +1,46 @@
+{
+  "id": 86001028,
+  "name": "BatCave",
+  "baseUrl": "https://batcave.biz",
+  "lang": "en",
+  "version": "0.1.1",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "typeSource": "single",
+  "isNsfw": false,
+  "hasCloudflare": true,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/14e223961447ab0b21634d78ced6e49300613704/src/en/batcave/res/mipmap-xhdpi/ic_launcher.png",
+  "notes": "英文欧美漫画，支持站内列表、章节阅读与浏览器作品预览。",
+  "catalogMetadata": {
+    "schema": 1,
+    "regions": [
+      "western"
+    ],
+    "formats": [
+      "page"
+    ],
+    "pricing": "free"
+  },
+  "sourceCodeUrl": "packages/batcave/0.1.1.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "batcave",
+    "sha256": "7a79c6be1597b5b22f9162c2dd3d0cfff31c386dae7847537ea3f2ae46c3d32d",
+    "size": 23939,
+    "requestHosts": [
+      "batcave.biz"
+    ],
+    "requires": [],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages",
+      "browser.manga-preview.v1"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

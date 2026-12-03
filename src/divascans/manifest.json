@@ -4,7 +4,7 @@
   "name": "Diva Scans",
   "baseUrl": "https://divascans.org",
   "lang": "en",
-  "version": "0.1.2",
+  "version": "0.2.1",
   "itemType": 0,
   "sourceCodeLanguage": 1,
   "appMinVerReq": "0.1.0",
@@ -12,10 +12,10 @@
   "iconUrl": "https://divascans.org/favicon.ico",
   "license": "GPL-3.0-only",
   "catalogMetadata": {"schema":1,"regions":["kr"],"formats":["vertical"],"pricing":"partial"},
-  "files": ["gigaviewer-license.js", "http-source.js", "extension.js"],
+  "files": ["gigaviewer-license.js", "http-source.js", "browser-dom.js", "flight-data.js", "extension.js"],
   "entryClass": "DivaScans",
   "requestHosts": ["divascans.org"],
   "requires": [],
-  "capabilities": ["popular", "latest", "search", "details", "pages"],
+  "capabilities": ["popular", "latest", "search", "details", "pages", "browser.manga-preview.v1"],
   "enabled": true
 }
