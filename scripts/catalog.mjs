@@ -104,6 +104,11 @@ export async function build({directory = root, out = path.join(directory, '.buil
       try { return await readFile(path.join(dir, file)); }
       catch (error) {
         if (native || error.code !== 'ENOENT') throw error;
+        // 同站的 <slug>-<语言> 复用主站 JS 入口；恢复归档时优先读取归档自己的副本。
+        const suffix = '-' + m.lang.toLowerCase();
+        if (file === 'extension.js' && slug.endsWith(suffix)) {
+          return readFile(path.join(directory, 'src', slug.slice(0, -suffix.length), file));
+        }
         return readFile(path.join(directory, 'shared', file));
       }
     }));

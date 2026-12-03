@@ -1,5 +1,26 @@
 [
   {
+    "slug":"webtoons-zh-hant","name":"CANVAS consumes its final cursor and preserves publication dates for special episodes",
+    "method":"detail","args":["/zh-hant/canvas/sky/list?title_no=42"],
+    "responses":[{"bodyFile":"webtoons-detail.html"},
+      {"jsonBody":{"success":true,"result":{"nextCursor":1,"episodeList":[{"episodeNo":1,"episodeTitle":"序章","viewerLink":"/zh-hant/canvas/sky/first/viewer?title_no=42&episode_no=1","exposureDateMillis":1735689600000}]}}},
+      {"jsonBody":{"success":true,"result":{"nextCursor":0,"episodeList":[{"episodeNo":9,"episodeTitle":"特別篇 &amp; 番外","viewerLink":"/zh-hant/canvas/sky/extra/viewer?title_no=42&episode_no=9&readingLanguageCode=zh-hant"}]}}}],
+    "expect":{"count":2,"name":"星海","hasCover":true,"author":"月 / 星","uploadDates":[null,"2025-01-01"]}
+  },
+  {
+    "slug":"webtoons-zh-hant","name":"Mobile reader links retain the edition, real image queries and repeated page slots",
+    "method":"pages","args":["https://m.webtoons.com/zh-hant/canvas/sky/extra/viewer?title_no=42&episode_no=9&readingLanguageCode=zh-hant"],
+    "responses":[{"bodyFile":"webtoons-reader.html"}],"expect":{"count":2,
+      "urls":["https://img.example.test/new/p?size=large&v=2","https://img.example.test/new/p?size=large&v=2"],
+      "referer":"https://www.webtoons.com/zh-hant/canvas/sky/extra/viewer?title_no=42&episode_no=9&readingLanguageCode=zh-hant"}
+  },
+  {
+    "slug":"webtoons","name":"Combined text search accepts a confirmed empty result and encodes reserved characters",
+    "method":"search","args":["Sky & 星+",1],"nativeFilters":true,
+    "responses":[{"body":"<html><body><a class='snb_tab' aria-current='page' href='/en/search?keyword=Sky%20%26%20%E6%98%9F%2B'>All</a><div class='no_data'>No results</div></body></html>"}],
+    "expect":{"count":0,"next":false,"query":{"keyword":"Sky & 星+"}}
+  },
+  {
     "slug":"asurascans","name":"Bare rotating public slug uses the stable series slug from the detail page",
     "method":"browserPreview","args":["https://asurascans.com/comics/fixture-a1b2c3d4/chapter/0"],
     "responses":[{"bodyFile":"asurascans-detail.html"}],"expect":{"name":"契约漫画 🌊","link":"https://asurascans.com/comics/fixture"}

@@ -30,5 +30,12 @@
   "funbe": 86001029,
   "comicaso": 86001030,
   "erisscans": 86001031,
-  "divascans": 86001032
+  "divascans": 86001032,
+  "webtoons": 86001033,
+  "webtoons-zh-hant": 86001034,
+  "webtoons-id": 86001035,
+  "webtoons-th": 86001036,
+  "webtoons-es": 86001037,
+  "webtoons-fr": 86001038,
+  "webtoons-de": 86001039
 }

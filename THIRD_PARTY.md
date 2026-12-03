@@ -28,6 +28,12 @@ NodeLane 分发版本 `0.2.0` 使用 Keiyoushi Jinmantiantang **1.6.64** 原包�
 | MangaSushi | [Keiyoushi Mangasushi 1.6.62](https://github.com/keiyoushi/extensions-source/tree/f1bd88dacd89dfe644369c397efedf79965bf4c0/src/en/mangasushi)、[LICENSE](src/mangasushi/LICENSE) | 上游 SAFE；[浏览器站点定义](https://github.com/Wy2926/node-comics/blob/9af732af4e3d7eb8d042db1c5f3877844086c6df/apps/extension/src/sources/sites/mangasushi/definition.ts)及实测公开章节支持英文免费日漫、页漫标注。 |
 | MangaDNA | [Keiyoushi MangaDNA 1.6.2](https://github.com/keiyoushi/extensions-source/tree/b0353107338f4d7eb110a70f0c5ff83f83f75fba/src/all/mangadna)、[LICENSE](src/mangadna/LICENSE) | 上游 MIXED；[浏览器站点定义](https://github.com/Wy2926/node-comics/blob/9af732af4e3d7eb8d042db1c5f3877844086c6df/apps/extension/src/sources/sites/mangadna/definition.ts)与公开正文支持免费、韩漫／国漫和条漫标注。 |
 
+## WEBTOON 七语 JS 来源
+
+[`src/webtoons/extension.js`](src/webtoons/extension.js) 参考 [Keiyoushi Webtoons.com 1.6.5](https://github.com/keiyoushi/extensions-source/tree/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons) 的榜单、星期更新、搜索类型、目录接口和正文选择器；原版权归 2015 Javier Tomás 与 Keiyoushi/Tachiyomi 贡献者，[Apache-2.0 声明](shared/gigaviewer-license.js)随各 JS 包分发。[原版 APK](https://github.com/keiyoushi/extensions/releases/download/b4f9106-0/tachiyomi-all.webtoons-v1.6.5.apk)（76,687 字节，SHA-256 `a7f485d2911d5d829c7795ff4e8096a89bac4eca2c5cf3664703670eb35a5215`）仅作设备对照，不随来源分发。
+
+语言与 Originals／CANVAS 身份、`nextCursor` 分页及阅读页归属参考 [NodeLane 浏览器版 WEBTOON](https://github.com/Wy2926/node-comics/tree/00ee9fa52f4b81ff39d085d86d3dba4c76d7ad26/apps/extension/src/sources/sites/webtoons)，版权归 NodeLane Comics 及贡献者。App 适配以 GPL-3.0-only 分发。图标和 SAFE 标记来自固定的 Keiyoushi 提交；条漫与部分收费依据公开正文及 [WEBTOON 的 Coins 条款](https://www.webtoons.com/en/terms)。
+
 ## GigaViewer 三站 JS 移植
 
 移植 [Keiyoushi GigaViewer](https://github.com/keiyoushi/extensions-source/tree/b0353107338f4d7eb110a70f0c5ff83f83f75fba/lib-multisrc/gigaviewer) 的 `GigaViewer.kt`、`Queries.kt`、`Dto.kt` 及下列各站的列表、筛选与权限语义；`ImageInterceptor.kt` 用于核对分块参数。原版权归 2015 Javier Tomás 与 Keiyoushi/Tachiyomi 贡献者，[Apache-2.0 全文](shared/gigaviewer-license.js)随各 JS 包分发。NodeLane 使用 MProvider、游标搜索与完整目录检查，修改以 GPL-3.0-only 分发；APK 仅作对照，未打包。图标只引用同一源码提交的资源，三站上游均标记 SAFE。

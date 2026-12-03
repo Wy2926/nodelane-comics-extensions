@@ -86,6 +86,21 @@ test('native packages require a fixed source identity and unchanged artifact', a
   ]) assert.throws(() => validateManifest({...m, ...change}, 'comix', repo));
 });
 
+test('a WEBTOON language package can be restored without the main source directory', async t => {
+  const directory = await fixture(t);
+  const slug = 'webtoons-zh-hant', file = path.join(directory, 'src', slug, 'manifest.json');
+  const manifest = await json(file);
+  await writeFile(file, JSON.stringify({...manifest, enabled:true}));
+  const built = await build({directory});
+  await publish(built, {directory});
+  const source = built.entries.find(e => e.nodelane.slug === slug);
+  await rm(path.join(directory, 'src/webtoons'), {recursive:true});
+  const recovered = await rollback(slug, source.version, '1.0.0', 'testing', directory);
+  const entry = recovered.find(e => e.id === source.id);
+  assert.equal(entry.lang, 'zh-Hant');
+  assert.equal(entry.sourceCodeUrl, 'packages/webtoons-zh-hant/1.0.0.js');
+});
+
 test('build is deterministic, relative, and independent from App or sibling repositories', async t => {
   const directory = await fixture(t);
   const a = await build({directory}), b = await build({directory});

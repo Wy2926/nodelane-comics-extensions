@@ -1,0 +1,42 @@
+{
+  "id": 86001033,
+  "name": "WEBTOON · English",
+  "baseUrl": "https://www.webtoons.com",
+  "lang": "en",
+  "version": "0.2.1",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.4",
+  "typeSource": "single",
+  "isNsfw": false,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+  "notes": "英语站的 Originals 与 CANVAS；仅限网站开放的章节。",
+  "catalogMetadata": {
+    "schema": 1,
+    "formats": [
+      "vertical"
+    ],
+    "pricing": "partial"
+  },
+  "sourceCodeUrl": "packages/webtoons/0.2.1.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "webtoons",
+    "sha256": "7768b5d74e694ecc27226098ccf5853dfd743734d4298e8026549a2c4d6d7b5e",
+    "size": 24788,
+    "requestHosts": [
+      "www.webtoons.com",
+      "m.webtoons.com"
+    ],
+    "requires": [],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

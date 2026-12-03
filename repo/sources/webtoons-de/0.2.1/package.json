@@ -1,0 +1,42 @@
+{
+  "id": 86001039,
+  "name": "WEBTOON · Deutsch",
+  "baseUrl": "https://www.webtoons.com",
+  "lang": "de",
+  "version": "0.2.1",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.4",
+  "typeSource": "single",
+  "isNsfw": false,
+  "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+  "notes": "德语站；仅限网站开放的章节。",
+  "catalogMetadata": {
+    "schema": 1,
+    "formats": [
+      "vertical"
+    ],
+    "pricing": "partial"
+  },
+  "sourceCodeUrl": "packages/webtoons-de/0.2.1.js",
+  "nodelane": {
+    "schema": 1,
+    "repositoryId": "net.nodelane.extensions",
+    "slug": "webtoons-de",
+    "sha256": "e983ab7620494df06765f25aab166fe582a8bd574491ad515405e84b9cd08966",
+    "size": 24794,
+    "requestHosts": [
+      "www.webtoons.com",
+      "m.webtoons.com"
+    ],
+    "requires": [],
+    "capabilities": [
+      "popular",
+      "latest",
+      "search",
+      "details",
+      "pages"
+    ],
+    "license": "GPL-3.0-only"
+  }
+}

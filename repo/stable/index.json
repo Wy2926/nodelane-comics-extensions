@@ -1511,6 +1511,300 @@
     }
   },
   {
+    "id": 86001033,
+    "name": "WEBTOON · English",
+    "baseUrl": "https://www.webtoons.com",
+    "lang": "en",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.4",
+    "typeSource": "single",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "英语站的 Originals 与 CANVAS；仅限网站开放的章节。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/webtoons/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "webtoons",
+      "sha256": "7768b5d74e694ecc27226098ccf5853dfd743734d4298e8026549a2c4d6d7b5e",
+      "size": 24788,
+      "requestHosts": [
+        "www.webtoons.com",
+        "m.webtoons.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001039,
+    "name": "WEBTOON · Deutsch",
+    "baseUrl": "https://www.webtoons.com",
+    "lang": "de",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.4",
+    "typeSource": "single",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "德语站；仅限网站开放的章节。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/webtoons-de/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "webtoons-de",
+      "sha256": "e983ab7620494df06765f25aab166fe582a8bd574491ad515405e84b9cd08966",
+      "size": 24794,
+      "requestHosts": [
+        "www.webtoons.com",
+        "m.webtoons.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001037,
+    "name": "WEBTOON · Español",
+    "baseUrl": "https://www.webtoons.com",
+    "lang": "es",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.4",
+    "typeSource": "single",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "西班牙语站；仅限网站开放的章节。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/webtoons-es/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "webtoons-es",
+      "sha256": "cd0a3417376bff7ca4048912113d3c8f1d07971cd8d8438db4cf7f640221b72b",
+      "size": 24794,
+      "requestHosts": [
+        "www.webtoons.com",
+        "m.webtoons.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001038,
+    "name": "WEBTOON · Français",
+    "baseUrl": "https://www.webtoons.com",
+    "lang": "fr",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.4",
+    "typeSource": "single",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "法语站；仅限网站开放的章节。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/webtoons-fr/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "webtoons-fr",
+      "sha256": "b4c23690750b3ad094015558ba8177fa24f248ed502f10c394ba5df15ee027a3",
+      "size": 24794,
+      "requestHosts": [
+        "www.webtoons.com",
+        "m.webtoons.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001035,
+    "name": "WEBTOON · Bahasa Indonesia",
+    "baseUrl": "https://www.webtoons.com",
+    "lang": "id",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.4",
+    "typeSource": "single",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "印度尼西亚语站；仅限网站开放的章节。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/webtoons-id/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "webtoons-id",
+      "sha256": "66fe6c73aea8b64d2245d12541299a2becb85cb9225ca5b9ef0555031f4c727f",
+      "size": 24794,
+      "requestHosts": [
+        "www.webtoons.com",
+        "m.webtoons.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001036,
+    "name": "WEBTOON · ภาษาไทย",
+    "baseUrl": "https://www.webtoons.com",
+    "lang": "th",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.4",
+    "typeSource": "single",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "泰语站；仅限网站开放的章节。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/webtoons-th/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "webtoons-th",
+      "sha256": "c17e3bdaa3b8aaba45ba4790ea21b3c69254dbbc8d264bd27e9d400a3b1e4a6d",
+      "size": 24794,
+      "requestHosts": [
+        "www.webtoons.com",
+        "m.webtoons.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
+    "id": 86001034,
+    "name": "WEBTOON · 繁體中文",
+    "baseUrl": "https://www.webtoons.com",
+    "lang": "zh-Hant",
+    "version": "0.2.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.4",
+    "typeSource": "single",
+    "isNsfw": false,
+    "iconUrl": "https://raw.githubusercontent.com/keiyoushi/extensions-source/b4f9106a5994790caef12a7744c85fb43c9b9249/src/all/webtoons/res/mipmap-xhdpi/ic_launcher.png",
+    "notes": "LINE WEBTOON 繁体中文站；仅限网站开放的章节。",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "vertical"
+      ],
+      "pricing": "partial"
+    },
+    "sourceCodeUrl": "../packages/webtoons-zh-hant/0.2.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "webtoons-zh-hant",
+      "sha256": "6b349f18b1b93ff4b931e01dc0373430bd57d440e0cd945fe51ed202be532726",
+      "size": 24804,
+      "requestHosts": [
+        "www.webtoons.com",
+        "m.webtoons.com"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
     "id": 86001012,
     "name": "WeLoveManga",
     "baseUrl": "https://weloma.net",
