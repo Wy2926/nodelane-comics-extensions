@@ -77,6 +77,12 @@ NodeLane 分发版本 `0.2.0` 使用 Keiyoushi Jinmantiantang **1.6.64** 原包�
 
 ## 接口参考
 
+### nhentai JS 来源
+
+[`src/nhentai/`](src/nhentai/) 由 NodeLane Comics 项目及贡献者依据 [nhentai 官方 v2 接口规范](https://nhentai.net/api/v2/openapi.json)独立实现，以 GPL-3.0-only 分发。使用公开日榜、最新图集、搜索、图集详情及 CDN 配置；未移植第三方扩展。成人标记与页漫格式依据源站及其图集阅读器；仅引用[源站图标](https://nhentai.net/favicon.png)，不分发站点图片。
+
+[官网首页简介](https://nhentai.net/)明确说明可免费阅读漫画和同人志；匿名实测取得完整图集页单及首尾原图，据此标注「免费」。浏览器预览选择器依据源站的[图集页](https://nhentai.net/_app/immutable/nodes/13.B_wsvT6H.js)、[阅读页](https://nhentai.net/_app/immutable/nodes/14.DMowdHxu.js)和[作品卡片](https://nhentai.net/_app/immutable/chunks/C9mzDf7a.js)公开模板，未复制站点脚本。
+
 ### Akaza Scans JS 来源
 
 [`src/akazascans/`](src/akazascans/) 参考 [Keiyoushi Akaza Scans 1.6.2](https://github.com/keiyoushi/extensions-source/tree/b4f9106a5994790caef12a7744c85fb43c9b9249/src/en/akazascans) 和同版 [MangaThemesia](https://github.com/keiyoushi/extensions-source/tree/b4f9106a5994790caef12a7744c85fb43c9b9249/lib-multisrc/mangathemesia) 的列表、详情和目录选择器。原版权归 2015 Javier Tomás 与 Keiyoushi/Tachiyomi 贡献者，[Apache-2.0 声明](shared/gigaviewer-license.js)随 JS 分发。图标与 `SAFE` 标记来自该提交。

@@ -1,0 +1,14 @@
+{
+  "id": 42,
+  "title": {"english": "", "japanese": "星図", "pretty": "Star Map"},
+  "cover": {"path": "covers/sky.webp"},
+  "tags": [{"type": "artist", "name": "River"}, {"type": "category", "name": "Artbook"}],
+  "scanlator": "Sky Press",
+  "upload_date": 1735689600,
+  "num_pages": 3,
+  "pages": [
+    {"number": 3, "path": "https://other.example.test/last.png"},
+    {"number": 1, "path": "images/same.webp?size=full&v=2"},
+    {"number": 2, "path": "images/same.webp?size=full&v=2"}
+  ]
+}

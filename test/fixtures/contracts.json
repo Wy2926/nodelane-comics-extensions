@@ -1,5 +1,34 @@
 [
   {
+    "slug":"nhentai","name":"A bare reader link resolves to the same gallery and cover as its detail page",
+    "method":"browserPreview","args":["https://nhentai.net/g/42/2/?ref=share#page"],
+    "responses":[{"bodyFile":"nhentai-gallery.json"},{"jsonBody":{"thumb_servers":["https://thumb.example.test"]}}],
+    "expect":{"name":"星図","link":"https://nhentai.net/g/42/","imageUrl":"https://thumb.example.test/covers/sky.webp"}
+  },
+  {
+    "slug":"nhentai","name":"A bare link cannot borrow the metadata of another gallery",
+    "method":"browserPreview","args":["https://nhentai.net/g/71/"],
+    "responses":[{"bodyFile":"nhentai-gallery.json"}],"expectError":"图集与请求不符"
+  },
+  {
+    "slug":"nhentai","name":"A zero-page search is empty and preserves the exact search expression",
+    "method":"search","args":["artist:\"Sky & 星\" +",1],
+    "responses":[{"jsonBody":{"result":[],"num_pages":0,"total":0}}],
+    "expect":{"count":0,"next":false,"query":{"query":"artist:\"Sky & 星\" +","page":"1"}}
+  },
+  {
+    "slug":"nhentai","name":"A gallery is one chapter with its own title, cover and upload date",
+    "method":"detail","args":["https://nhentai.net/g/42/"],
+    "responses":[{"bodyFile":"nhentai-gallery.json"},{"jsonBody":{"thumb_servers":["https://thumb.example.test"]}}],
+    "expect":{"count":1,"name":"星図","author":"River","hasCover":true,"uploadDates":["2025-01-01"]}
+  },
+  {
+    "slug":"nhentai","name":"Originals use the current image CDN and numbered slots, including repeated images",
+    "method":"pages","args":["https://nhentai.net/g/42/1/"],
+    "responses":[{"bodyFile":"nhentai-gallery.json"},{"jsonBody":{"image_servers":["https://img.example.test"]}}],
+    "expect":{"count":3,"urls":["https://img.example.test/images/same.webp?size=full&v=2","https://img.example.test/images/same.webp?size=full&v=2","https://other.example.test/last.png"],"referer":"https://nhentai.net/g/42/"}
+  },
+  {
     "slug":"akazascans","name":"WordPress search keeps the term and advances to the next numbered page",
     "method":"search","args":["Sky & 海",2],
     "responses":[{"body":"<html><body><div class='postbody'><div class='bixbox'><div class='releases'><h1>Search 'Sky &amp; 海'</h1></div><div class='listupd'><div class='bs'><div class='bsx'><a href='/manga/sky-2/'><div class='tt'>Sky &amp; Sea</div></a></div></div></div><div class='pagination'><a class='next' href='/page/3/?s=Sky+%26+%E6%B5%B7'>Next</a></div></div></div></body></html>"}],

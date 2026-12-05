@@ -6,6 +6,57 @@ import {mockPlugin} from './helpers/runtime.mjs';
 const fixture = name => readFile(new URL('./fixtures/' + name, import.meta.url), 'utf8');
 const ok = body => ({statusCode:200, body});
 
+test('nhentai uses one daily chart, paginates latest and search, and resolves a gallery ID directly', async () => {
+  const card = {id:42, english_title:'Star Map', thumbnail:'covers/small.webp'};
+  const gallery = JSON.parse(await fixture('nhentai-gallery.json'));
+  const api = 'https://nhentai.net/api/v2', link = 'https://nhentai.net/g/42/';
+  const routes = new Map([
+    ['/galleries/popular', [card, {blacklisted:true}]],
+    ['/galleries?page=2', {result:[card], num_pages:3}],
+    ['/search?query=Sky%20%26%20%E6%98%9F&page=3', {result:[card], num_pages:3}],
+    ['/galleries/42', gallery],
+    ['/cdn', {thumb_servers:['https://thumb.example.test']}],
+  ]);
+  const {plugin, requests} = await mockPlugin('nhentai', ({url}) => {
+    const path = url.slice(api.length);
+    assert.ok(url.startsWith(api) && routes.has(path), 'unexpected API request');
+    return ok(JSON.stringify(routes.get(path)));
+  });
+  const daily = await plugin.getPopular(1);
+  assert.equal(daily.hasNextPage, false);
+  assert.deepEqual(Array.from(daily.list, row => [row.name, row.link, row.imageUrl]),
+    [['Star Map', link, 'https://thumb.example.test/covers/small.webp']]);
+  const before = requests.length;
+  assert.equal((await plugin.getPopular(2)).list.length, 0);
+  assert.equal((await plugin.search(link, 2)).list.length, 0);
+  assert.equal(requests.length, before);
+  assert.equal((await plugin.getLatestUpdates(2)).hasNextPage, true);
+  assert.equal((await plugin.search('Sky & 星', 3)).hasNextPage, false);
+  assert.equal((await plugin.search('42', 1)).list[0].link, link);
+  assert.equal((await plugin.getDetail(link)).chapters[0].url, link + '1/');
+});
+
+test('nhentai rejects inconsistent galleries and page slots and can retry a failed CDN request', async () => {
+  const gallery = JSON.parse(await fixture('nhentai-gallery.json'));
+  const replies = [
+    {statusCode:403, headers:{'cf-mitigated':'challenge'}, body:''},
+    ok('{"result":[],"num_pages":2}'), ok('{"id":43}'),
+    ok(JSON.stringify({...gallery, num_pages:4})),
+    ok(JSON.stringify({...gallery, pages:[gallery.pages[0], gallery.pages[0], gallery.pages[1]]})),
+    ok(JSON.stringify(gallery)), {statusCode:429}, ok(JSON.stringify(gallery)), ok('{"image_servers":["https://new.example.test"]}'),
+  ];
+  const {plugin, requests} = await mockPlugin('nhentai', (_, n) => replies[n - 1]);
+  const reader = '/g/42/1/';
+  await assert.rejects(plugin.getDetail('https://other.example.test/g/42/'), /图集地址/);
+  await assert.rejects(plugin.search('absent', 1), /验证/);
+  await assert.rejects(plugin.search('absent', 1), /分页信息不符/);
+  for (const error of [/图集与请求不符/, /页数不完整/, /页码缺失或重复/, /限流/]) {
+    await assert.rejects(plugin.getPageList(reader), error);
+  }
+  assert.match((await plugin.getPageList(reader))[0].url, /^https:\/\/new\.example\.test\//);
+  assert.equal(requests.length, replies.length);
+});
+
 test('Akaza browse uses the site order and search only accepts a confirmed empty list', async () => {
   const list = `<div class="listupd"><div class="bs"><div class="bsx"><a href="/manga/sky/" title="Sky"></a></div></div></div>`;
   const next = '<div class="hpage"><a class="r" href="?page=2&amp;order=popular">Next</a></div>';

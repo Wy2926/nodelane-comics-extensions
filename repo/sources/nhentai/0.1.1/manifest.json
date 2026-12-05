@@ -1,0 +1,42 @@
+{
+  "slug": "nhentai",
+  "id": 86001041,
+  "name": "nhentai",
+  "baseUrl": "https://nhentai.net",
+  "apiUrl": "https://nhentai.net/api/v2",
+  "lang": "all",
+  "version": "0.1.1",
+  "itemType": 0,
+  "sourceCodeLanguage": 1,
+  "appMinVerReq": "0.1.0",
+  "typeSource": "single",
+  "isNsfw": true,
+  "iconUrl": "https://nhentai.net/favicon.png",
+  "catalogMetadata": {
+    "schema": 1,
+    "formats": [
+      "page"
+    ],
+    "pricing": "free"
+  },
+  "license": "GPL-3.0-only",
+  "files": [
+    "http-source.js",
+    "browser-dom.js",
+    "extension.js"
+  ],
+  "entryClass": "NHentai",
+  "requestHosts": [
+    "nhentai.net"
+  ],
+  "requires": [],
+  "capabilities": [
+    "popular",
+    "latest",
+    "search",
+    "details",
+    "pages",
+    "browser.manga-preview.v1"
+  ],
+  "enabled": true
+}

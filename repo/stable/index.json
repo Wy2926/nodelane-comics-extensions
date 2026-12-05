@@ -1153,6 +1153,48 @@
     }
   },
   {
+    "id": 86001041,
+    "name": "nhentai",
+    "baseUrl": "https://nhentai.net",
+    "apiUrl": "https://nhentai.net/api/v2",
+    "lang": "all",
+    "version": "0.1.1",
+    "itemType": 0,
+    "sourceCodeLanguage": 1,
+    "appMinVerReq": "0.1.0",
+    "typeSource": "single",
+    "isNsfw": true,
+    "iconUrl": "https://nhentai.net/favicon.png",
+    "catalogMetadata": {
+      "schema": 1,
+      "formats": [
+        "page"
+      ],
+      "pricing": "free"
+    },
+    "sourceCodeUrl": "../packages/nhentai/0.1.1.js",
+    "nodelane": {
+      "schema": 1,
+      "repositoryId": "net.nodelane.extensions",
+      "slug": "nhentai",
+      "sha256": "1d4a0abd809a24b866cc792db955216dee01d3cbeba893586ba2d4a715457e5a",
+      "size": 13148,
+      "requestHosts": [
+        "nhentai.net"
+      ],
+      "requires": [],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "pages",
+        "browser.manga-preview.v1"
+      ],
+      "license": "GPL-3.0-only"
+    }
+  },
+  {
     "id": 86001015,
     "name": "Omega Scans",
     "baseUrl": "https://omegascans.org",

@@ -10,6 +10,13 @@ const batBook = '/42-sky-/-sea.html', batCard = await fixtureHtml('batcave-card.
 const pillBook = '/manga/42/sky', pillChapter = '/chapters/42-10/first';
 const comicasoDetail = '<h1 class="detail-title">Sky</h1><a class="detail-chapter-row" href="/read/sky/10">Bab 10</a>';
 const comicasoReader = await fixtureHtml('comicaso-reader.html');
+const nhGallery = `<div id="cover"><a href="/g/42/1/"><img src="/art/cover.webp"></a></div>
+  <div id="info"><h1 class="title">Star Map</h1><h3 id="gallery_id"><span>#</span>42</h3></div>
+  <div id="thumbnail-container"><a class="gallerythumb" href="/g/42/2/"><img src="/art/page2.webp"></a></div>
+  <div id="related-container"><div class="gallery"><a class="cover" href="/g/71/?ref=related">
+    <img data-src="//thumb.example.test/sea"><div class="caption">Sea &amp; Sky</div></a></div></div>`;
+const nhReader = `<html><head><title>Star Map - Page 2 » nhentai</title></head><body>
+  <section class="reader-bar"><a class="go-back" href="/g/42/" aria-label="Back to gallery"></a></section></body></html>`;
 
 // 依次为来源、当前页、书架作品、书名、页面样本，以及可选的长按链接选择器和附加字段。
 export const cases = [
@@ -55,6 +62,13 @@ export const cases = [
   ['manga18fx', '/', '/manga/sky', 'Sky', '<div class="hot-item"><a href="/manga/sky" title="Sky"><h3>Sky</h3></a></div>', 'a'],
   ['newxtoon', '/comics/42/chapters/10', '/comics/42', '마법 🌊', 'newxtoon-reader.html'],
   ['newxtoon', '/search', '/comics/42', '마법 🌊', 'newxtoon-list.html', 'a.comic-link:not([data-cover-ad])'],
+  ['nhentai', '/g/42?ref=home', '/g/42/', 'Star Map', nhGallery],
+  ['nhentai', '/g/43/', '/g/43/', '星図',
+    '<meta property="og:title" content="星図"><meta property="og:image" content="/art/sky.webp"><div id="info"><h3 id="gallery_id">#43</h3></div>',
+    null, {imageUrl:'https://nhentai.net/art/sky.webp'}],
+  ['nhentai', '/g/42/', '/g/42/', 'Star Map', nhGallery, '.gallerythumb', {imageUrl:'https://nhentai.net/art/cover.webp'}],
+  ['nhentai', '/g/42/', '/g/71/', 'Sea & Sky', nhGallery, '.gallery .cover', {imageUrl:'https://thumb.example.test/sea'}],
+  ['nhentai', '/g/42/2/', '/g/42/', 'Star Map', nhReader],
   ['omegascans', '/series/paper-moon', '/series/paper-moon#42', 'Paper Moon', flight(omega)],
   ['omegascans', '/series/paper-moon/first#103', '/series/paper-moon#42', 'Paper Moon',
     flight({id:103,chapter_slug:'first',series_id:42,chapter_name:'First',series:omega})],
@@ -98,6 +112,10 @@ export const rejected = [
   ['hipmh', '/works/bTo0MQ-star', '<div id="chapters-config" data-mid="bTo0Mg" data-manga-id="42" data-title="星海"></div>'],
   ['mangapill', '/search?q=sky', 'mangapill-detail.html'],
   ['newxtoon', '/comics/41/chapters/10', 'newxtoon-reader.html'],
+  ['nhentai', '/g/43/', nhGallery],
+  ['nhentai', '/g/42/', nhGallery.replace('/g/42/2/', '/g/71/2/'), '.gallerythumb'],
+  ['nhentai', '/g/42/2/', nhReader.replace('href="/g/42/"', 'href="/g/71/"')],
+  ['nhentai', '/g/42/3/', nhReader],
   ['omegascans', '/series/paper-moon/first', flight({id:103,chapter_slug:'first',series_id:43,series:omega})],
   ['pixiv', '/artworks/81', '<main><figure><video></video><img></figure><figcaption><h1>Animation</h1></figcaption></main>'],
   ['ridibooks', '/books/101', 'ridibooks-detail.html'],
